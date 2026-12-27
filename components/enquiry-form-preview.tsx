@@ -2,7 +2,7 @@
 
 import { AlertCircle, Eye } from "lucide-react";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/components/button";
 import { Notice } from "@/components/notice";
 import {
@@ -38,6 +38,8 @@ export function EnquiryFormPreview() {
   const [previewSubmitted, setPreviewSubmitted] = useState(false);
 
   const formId = useId();
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const statusBannerRef = useRef<HTMLDivElement>(null);
   const errorSummaryId = `${formId}-error-summary`;
   const nameId = `${formId}-name`;
   const emailId = `${formId}-email`;
@@ -71,12 +73,18 @@ export function EnquiryFormPreview() {
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setPreviewSubmitted(false);
+      window.requestAnimationFrame(() => {
+        errorSummaryRef.current?.focus();
+      });
       return;
     }
 
     // Preview only: do NOT send over network, persist locally, or log entered values.
     setErrors({});
     setPreviewSubmitted(true);
+    window.requestAnimationFrame(() => {
+      statusBannerRef.current?.focus();
+    });
   }
 
   function handleReset() {
@@ -109,33 +117,40 @@ export function EnquiryFormPreview() {
 
       {/* Explicit preview-only status banner after valid submit */}
       {previewSubmitted ? (
-        <Notice
-          variant="draft"
-          role="status"
-          title="Preview only — no message has been sent."
-          className="mb-6"
+        <div
+          ref={statusBannerRef}
+          tabIndex={-1}
+          className="mb-6 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <p>
-            Your test entries passed client-side validation. Because this is a
-            frontend-only client preview, nothing was transmitted, saved in
-            browser storage, or logged. Live form delivery will be activated
-            only after the backend provider, retention policy and privacy notice
-            are approved.
-          </p>
-          <div className="mt-3">
-            <Button variant="secondary" size="md" onClick={handleReset}>
-              Clear preview form
-            </Button>
-          </div>
-        </Notice>
+          <Notice
+            variant="draft"
+            role="status"
+            title="Preview only — no message has been sent."
+          >
+            <p>
+              Your test entries passed client-side validation. Because this is a
+              frontend-only client preview, nothing was transmitted, saved in
+              browser storage, or logged. Live form delivery will be activated
+              only after the backend provider, retention policy and privacy notice
+              are approved.
+            </p>
+            <div className="mt-3">
+              <Button variant="secondary" size="md" onClick={handleReset}>
+                Clear preview form
+              </Button>
+            </div>
+          </Notice>
+        </div>
       ) : null}
 
       {/* Accessible validation error summary */}
       {errorList.length > 0 ? (
         <div
+          ref={errorSummaryRef}
           id={errorSummaryId}
+          tabIndex={-1}
           role="alert"
-          className="mb-6 flex items-start gap-3 rounded-[16px] border border-[#9C4A3A]/50 bg-[#FCF2F0] px-5 py-4 text-sm text-[#6D281C]"
+          className="mb-6 flex items-start gap-3 rounded-[16px] border border-[#9C4A3A]/50 bg-[#FCF2F0] px-5 py-4 text-sm text-[#6D281C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C3728]"
         >
           <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#8C3728]" />
           <div>
