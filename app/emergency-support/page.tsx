@@ -1,6 +1,10 @@
-import { Phone } from "lucide-react";
+import { Hospital } from "lucide-react";
+import { Button } from "@/components/button";
+import { Container } from "@/components/container";
+import { EmergencyCard } from "@/components/emergency-card";
 import { Notice } from "@/components/notice";
-import { RoutePlaceholder } from "@/components/route-placeholder";
+import { PageHero } from "@/components/page-hero";
+import { SectionHeading } from "@/components/section-heading";
 import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 
@@ -11,56 +15,152 @@ export const metadata = createPageMetadata({
   path: "/emergency-support",
 });
 
+const referralTypes = [
+  "Psychiatrist",
+  "Clinical psychologist",
+  "Paediatrician or developmental specialist",
+  "Hospital emergency department",
+  "Local mental health service",
+  "Other appropriately qualified local provider",
+];
+
 export default function EmergencySupportPage() {
-  const { immediate, teleManas } = siteConfig.emergency;
+  const { immediate, teleManas, footerWarning } = siteConfig.emergency;
 
   return (
-    <RoutePlaceholder
-      phaseLabel="Phase 4"
-      title="Emergency Support & Referral"
-      description="If you or someone else may be in immediate danger, do not wait for a website response or an online session. Contact local emergency services or go to the nearest emergency department now."
-      breadcrumbs={[
-        { label: "Home", href: "/" },
-        { label: "Emergency Support" },
-      ]}
-      plannedSections={[
-        "Full emergency referral guidance and scope boundaries (docs/16)",
-        "Clear distinction between immediate emergency response (112) and Tele-MANAS (14416)",
-        "Appropriate in-person referral pathways (without inventing partner names)",
-      ]}
-    >
-      <div className="space-y-4">
-        <Notice variant="urgent" title="Immediate emergency — India (112)">
-          <p className="mb-3">{immediate.description}</p>
-          <a
-            href={immediate.href}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-[#8C3728] px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-[#6D281C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            <Phone aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-            <span>Call {immediate.number}</span>
-          </a>
-        </Notice>
+    <>
+      <PageHero
+        eyebrow="Urgent Help & Referral Pathways"
+        title="Emergency Support"
+        description="This website does not operate an emergency response service. Use the verified pathways below if you or someone else needs urgent medical or mental health assistance."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Emergency Support" },
+        ]}
+        surface="ivory"
+      />
 
-        <Notice variant="info" title="Mental health support — Tele-MANAS (14416)">
-          <p className="mb-3">{teleManas.description}</p>
-          <div className="flex flex-wrap gap-3">
-            <a
+      {/* Immediate Danger Banner — Always Visible (never inside an accordion) */}
+      <section className="border-b border-line/80 bg-paper py-10 sm:py-14">
+        <Container className="space-y-8">
+          <Notice
+            variant="urgent"
+            title="If you or someone else may be in immediate danger"
+          >
+            <p className="text-[0.98rem] leading-[1.7]">
+              <strong>
+                Do not wait for a website response or an online session.
+              </strong>{" "}
+              Contact local emergency services or go to the nearest emergency
+              department now.
+            </p>
+          </Notice>
+
+          {/* Clickable India Emergency Pathways */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <EmergencyCard
+              tone="immediate"
+              badge="Immediate Emergency — India"
+              title="Integrated Emergency Response"
+              number={immediate.number}
+              href={immediate.href}
+              description={
+                <>
+                  <p>{immediate.description}</p>
+                  <p className="mt-3 flex items-start gap-2 text-sm text-ink/85">
+                    <Hospital aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#8C3728]" />
+                    <span>
+                      Go directly to the nearest hospital emergency department
+                      when immediate medical assessment is needed.
+                    </span>
+                  </p>
+                </>
+              }
+              note="Official number should be re-verified before public launch."
+            />
+
+            <EmergencyCard
+              tone="support"
+              badge="Mental Health Support — India"
+              title="Tele-MANAS"
+              number={teleManas.number}
               href={teleManas.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-primary px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <Phone aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-              <span>Call {teleManas.number}</span>
-            </a>
-            <a
-              href={teleManas.altHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <Phone aria-hidden="true" className="h-4 w-4 text-primary" strokeWidth={2} />
-              <span>Call {teleManas.altNumber}</span>
-            </a>
+              altNumber={teleManas.altNumber}
+              altHref={teleManas.altHref}
+              description={
+                <>
+                  <p>{teleManas.description}</p>
+                  <p className="mt-3 text-sm text-muted-ink">
+                    Government of India&apos;s tele-mental health support
+                    service. Official website also lists{" "}
+                    <strong className="font-medium text-ink">
+                      {teleManas.altNumber}
+                    </strong>
+                    .
+                  </p>
+                </>
+              }
+              externalUrl={teleManas.website}
+              externalLabel="Visit official Tele-MANAS website"
+              note="Phone numbers and wording should be reviewed and verified before launch in case official services change."
+            />
           </div>
-        </Notice>
-      </div>
-    </RoutePlaceholder>
+        </Container>
+      </section>
+
+      {/* Referral Guidance */}
+      <section className="border-b border-line/80 bg-ivory py-14 sm:py-20">
+        <Container size="narrow">
+          <SectionHeading
+            eyebrow="Referral Guidance"
+            title="When in-person or specialist care is needed"
+            description="Online support may not be suitable where a person needs urgent risk assessment, physical examination, immediate safeguarding, crisis intervention, or specialist in-person evaluation."
+          />
+
+          <p className="mt-6 text-[0.98rem] leading-[1.7] text-ink/90">
+            Depending on the concern, an appropriate referral may be needed to:
+          </p>
+
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {referralTypes.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-3 rounded-[14px] border border-line bg-paper px-4 py-3 text-sm font-medium text-ink"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-lavender"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-xs leading-relaxed text-muted-ink">
+            Note: No named referral partner is published on this website until a
+            working relationship and explicit permission to list them are
+            confirmed by the client.
+          </p>
+        </Container>
+      </section>
+
+      {/* Clear non-emergency statement */}
+      <section className="bg-mist/50 py-12 sm:py-16">
+        <Container size="narrow" className="space-y-6">
+          <Notice variant="boundary" title="This website is not an emergency service">
+            <p>{footerWarning}</p>
+          </Notice>
+
+          <div className="flex flex-wrap gap-3">
+            <Button href="/" variant="secondary">
+              Return to Home
+            </Button>
+            <Button href="/how-online-support-works" variant="text">
+              How Online Support Works
+            </Button>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
