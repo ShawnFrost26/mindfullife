@@ -119,7 +119,7 @@ export default function ContactPage() {
                       href="/resources"
                       className="font-medium text-primary underline underline-offset-4 hover:text-ink"
                     >
-                      upcoming guides
+                      articles
                     </Link>{" "}
                     in the meantime.
                   </p>

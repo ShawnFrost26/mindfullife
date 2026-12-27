@@ -1,11 +1,11 @@
 # Articles Content Directory
 
-`index.ts` stores the 10 editorial starter briefs from `docs/25-article-starters.md`
-separately from all React components.
+`index.ts` stores the 10 published educational articles grounded in
+`docs/25-article-starters.md`, completely decoupled from React/UI components.
 
-All entries remain `reviewStatus: "Draft"` with empty `body`, `references`, and
-null `authorName` / `reviewedBy` / `reviewedAt` / `publishedAt` until clinically
-reviewed and approved by the client.
+Each article includes structured `sections`, `takeaways`, `readerQuestion`,
+`relatedService`, and real calculated reading time via
+`calculateReadingTimeMinutes()` in `lib/articles.ts`.
 
 To migrate to a headless CMS (such as Sanity or Storyblok) later, replace the
 data source import inside `lib/articles.ts`.

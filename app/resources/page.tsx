@@ -18,13 +18,16 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Wellness Articles & Resources | Mindful Life",
   description:
-    "Explore accessible articles and upcoming educational guides on relationships, parenting, caregiving, workplace well-being and individual resilience.",
+    "Explore accessible articles and educational guides on relationships, parenting, caregiving, workplace well-being and individual resilience.",
   path: "/resources",
 });
 
 export default function ResourcesPage() {
   const articles = getAllArticles();
   const featured = getFeaturedArticle();
+  const featuredReadTime = featured
+    ? calculateReadingTimeMinutes(featured)
+    : null;
 
   const browserItems: ResourceListItem[] = articles.map((article) => ({
     slug: article.slug,
@@ -34,7 +37,7 @@ export default function ResourcesPage() {
     audience: article.audience,
     reviewStatus: article.reviewStatus,
     publishedAt: article.publishedAt,
-    readingTimeMinutes: calculateReadingTimeMinutes(article.body),
+    readingTimeMinutes: calculateReadingTimeMinutes(article),
   }));
 
   return (
@@ -42,7 +45,7 @@ export default function ResourcesPage() {
       <PageHero
         eyebrow="Resources & Education"
         title="Small insights can open up new ways of thinking."
-        description="Explore accessible guides covering relationships, positive parenting, child development, caregiving, workplace well-being and everyday resilience—created for reflection and informed next steps."
+        description="Explore accessible articles covering relationships, positive parenting, child development, caregiving, workplace well-being and everyday resilience—created for reflection and informed next steps."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Resources" },
@@ -50,16 +53,7 @@ export default function ResourcesPage() {
         surface="ivory"
       />
 
-      {/* Single calm one-line note */}
-      <div className="border-b border-line/80 bg-paper py-4">
-        <Container>
-          <p className="text-center text-sm text-muted-ink">
-            Full articles are being prepared for publication.
-          </p>
-        </Container>
-      </div>
-
-      {/* Featured Guide */}
+      {/* Featured Article */}
       {featured ? (
         <section
           aria-labelledby="featured-resource-heading"
@@ -67,7 +61,7 @@ export default function ResourcesPage() {
         >
           <Container>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              Featured Guide
+              Featured Article
             </p>
 
             <div className="overflow-hidden rounded-[26px] border border-line bg-paper shadow-[0_1px_2px_rgba(46,38,61,0.03)]">
@@ -76,7 +70,7 @@ export default function ResourcesPage() {
                   <ArticleCover pillar={featured.pillar} />
                 </div>
 
-                <div className="lg:col-span-7">
+                <div className="min-w-0 lg:col-span-7">
                   <div className="mb-4 flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
                       {featured.pillar}
@@ -101,7 +95,9 @@ export default function ResourcesPage() {
 
                   <p className="mt-4 text-xs text-muted-ink">
                     <span className="font-semibold text-ink">Intended for:</span>{" "}
-                    {featured.audience} · Coming soon
+                    {featured.audience}
+                    {featured.publishedAt ? ` · ${featured.publishedAt}` : ""}
+                    {featuredReadTime ? ` · ${featuredReadTime} min read` : ""}
                   </p>
 
                   <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
@@ -109,7 +105,7 @@ export default function ResourcesPage() {
                       href={`/resources/${featured.slug}`}
                       variant="primary"
                     >
-                      Preview Guide
+                      Read Article
                       <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
                     </Button>
                     <Button
@@ -136,7 +132,7 @@ export default function ResourcesPage() {
             id="library-heading"
             eyebrow="Browse by Theme"
             title="Resource library"
-            description="Search by keyword or filter across the five content pillars to preview upcoming educational guides."
+            description="Search by keyword or filter across the five content pillars to explore educational articles and practical reflections."
             className="mb-9"
           />
 

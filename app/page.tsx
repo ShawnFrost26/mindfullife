@@ -8,7 +8,10 @@ import { QualificationList } from "@/components/qualification-list";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { TrustStrip } from "@/components/trust-strip";
-import { getDiversePreviewArticles } from "@/lib/articles";
+import {
+  calculateReadingTimeMinutes,
+  getDiversePreviewArticles,
+} from "@/lib/articles";
 import { createPageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
@@ -278,13 +281,10 @@ export default function HomePage() {
                 href={`/resources/${article.slug}`}
                 reviewStatus={article.reviewStatus}
                 publishedAt={article.publishedAt}
+                readingTimeMinutes={calculateReadingTimeMinutes(article)}
               />
             ))}
           </div>
-
-          <p className="mt-6 text-xs leading-relaxed text-muted-ink">
-            Full articles are being prepared for publication.
-          </p>
         </Container>
       </section>
 

@@ -4,6 +4,7 @@ import {
   type ArticleRecord,
   type ArticleReference,
   type ArticleReviewStatus,
+  type ArticleSection,
 } from "@/content/articles";
 
 export type {
@@ -11,6 +12,7 @@ export type {
   ArticleRecord as Article,
   ArticleReference,
   ArticleReviewStatus,
+  ArticleSection,
 };
 
 export const articlePillars: ArticlePillar[] = [
@@ -37,7 +39,7 @@ export function getFeaturedArticle(): ArticleRecord | undefined {
 }
 
 /**
- * Selects one brief from distinct content pillars for the Homepage preview
+ * Selects one article from distinct content pillars for the Homepage preview
  * to avoid presenting a single audience as the only priority (docs/14).
  */
 export function getDiversePreviewArticles(limit = 3): ArticleRecord[] {
@@ -72,17 +74,24 @@ export function getRelatedArticles(
 }
 
 /**
- * Calculates reading time strictly from actual published body text.
- * Returns null when body content is empty (draft briefs / coming soon),
- * ensuring no fabricated reading times are ever displayed (docs/14 & docs/22).
+ * Calculates reading time strictly from actual published article text
+ * (`intro`, `sections`, and `body`). Returns null if no content exists.
  */
-export function calculateReadingTimeMinutes(body: string[]): number | null {
-  if (!body || body.length === 0) return null;
-  const words = body
-    .join(" ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+export function calculateReadingTimeMinutes(article: Pick<ArticleRecord, "intro" | "sections" | "body">): number | null {
+  const parts: string[] = [];
+  if (article.sections && article.sections.length > 0) {
+    if (article.intro) parts.push(article.intro);
+    for (const section of article.sections) {
+      parts.push(section.heading, ...section.paragraphs);
+    }
+  } else if (article.body && article.body.length > 0) {
+    parts.push(...article.body);
+  }
+
+  const combined = parts.join(" ").trim();
+  if (!combined) return null;
+
+  const words = combined.split(/\s+/).filter(Boolean).length;
   if (words === 0) return null;
   return Math.max(1, Math.round(words / 200));
 }

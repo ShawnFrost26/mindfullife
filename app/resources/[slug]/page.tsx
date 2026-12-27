@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,21 +35,16 @@ export async function generateMetadata({
   if (!article) {
     return createPageMetadata({
       title: "Resource Not Found | Mindful Life with Dr Sumona",
-      description: "The requested resource could not be found.",
+      description: "The requested article could not be found.",
       path: `/resources/${slug}`,
       noIndex: true,
     });
   }
 
-  const isPublished = article.reviewStatus === "Published" && Boolean(article.publishedAt);
-
   return createPageMetadata({
-    title: isPublished
-      ? `${article.title} | Mindful Life`
-      : `${article.title} (Upcoming Guide) | Mindful Life`,
+    title: `${article.title} | Mindful Life`,
     description: article.summary,
     path: `/resources/${article.slug}`,
-    noIndex: !isPublished,
   });
 }
 
@@ -63,9 +58,7 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
-  const isPublished =
-    article.reviewStatus === "Published" && Boolean(article.publishedAt);
-  const readingTimeMinutes = calculateReadingTimeMinutes(article.body);
+  const readingTimeMinutes = calculateReadingTimeMinutes(article);
   const relatedArticles = getRelatedArticles(article.slug, article.pillar, 3);
 
   const breadcrumbJsonLd = {
@@ -129,11 +122,13 @@ export default async function ArticleDetailPage({
                 </p>
 
                 <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line/80 pt-4 text-xs text-muted-ink sm:text-[0.8125rem]">
-                  <div>
-                    <dt className="inline font-semibold text-ink">Intended for: </dt>
-                    <dd className="inline">{article.audience}</dd>
-                  </div>
-                  {isPublished && article.publishedAt ? (
+                  {article.authorName ? (
+                    <div>
+                      <dt className="inline font-semibold text-ink">By: </dt>
+                      <dd className="inline">{article.authorName}</dd>
+                    </div>
+                  ) : null}
+                  {article.publishedAt ? (
                     <div>
                       <dt className="inline font-semibold text-ink">Published: </dt>
                       <dd className="inline">{article.publishedAt}</dd>
@@ -145,6 +140,10 @@ export default async function ArticleDetailPage({
                       <dd className="inline">{readingTimeMinutes} min read</dd>
                     </div>
                   ) : null}
+                  <div>
+                    <dt className="inline font-semibold text-ink">For: </dt>
+                    <dd className="inline">{article.audience}</dd>
+                  </div>
                 </dl>
               </div>
 
@@ -155,60 +154,49 @@ export default async function ArticleDetailPage({
           </Container>
         </header>
 
-        {/* Main Content Body */}
+        {/* Main Article Body */}
         <section className="bg-paper py-14 sm:py-18 lg:py-22">
           <Container>
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="space-y-10 lg:col-span-8">
+              <div className="min-w-0 space-y-10 lg:col-span-8">
                 {/* Core Reader Question */}
                 <div className="rounded-[20px] border border-line bg-ivory p-6 sm:p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                    Core Question Explored
+                    Key Question
                   </p>
                   <p className="mt-2 font-display text-[1.4rem] leading-snug text-ink sm:text-[1.55rem]">
                     {article.readerQuestion}
                   </p>
                 </div>
 
-                {/* Main Article Body (or What this guide will cover) */}
-                {article.body.length > 0 ? (
-                  <div className="max-w-[68ch] space-y-5 text-base leading-[1.78] text-ink/90 sm:text-[1.0625rem]">
-                    {article.body.map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
+                {/* Full Editorial Article Sections */}
+                {article.sections.length > 0 ? (
+                  <div className="max-w-[68ch] space-y-9">
+                    {article.sections.map((section) => (
+                      <section key={section.heading} className="space-y-4">
+                        <h2 className="font-display text-[1.6rem] leading-[1.22] tracking-[-0.012em] text-ink sm:text-[1.8rem]">
+                          {section.heading}
+                        </h2>
+                        <div className="space-y-4 text-base leading-[1.78] text-ink/90 sm:text-[1.0625rem]">
+                          {section.paragraphs.map((paragraph, idx) => (
+                            <p key={idx}>{paragraph}</p>
+                          ))}
+                        </div>
+                      </section>
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-[22px] border border-line bg-paper p-6 sm:p-8">
-                    <div className="mb-4 flex items-center gap-2.5 text-primary">
-                      <FileText aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-                      <h2 className="font-display text-[1.55rem] leading-snug text-ink">
-                        What this guide will cover
-                      </h2>
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-ink">
-                      This guide is being prepared for publication. Explore the
-                      key themes planned below:
-                    </p>
-                    <ol className="mt-6 space-y-3.5">
-                      {article.outline.map((item, idx) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-3.5 rounded-[14px] border border-line/80 bg-ivory px-4 py-3.5 text-[0.95rem] leading-relaxed text-ink"
-                        >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mist text-xs font-semibold text-primary">
-                            {idx + 1}
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ol>
+                  <div className="max-w-[68ch] space-y-5 text-base leading-[1.78] text-ink/90 sm:text-[1.0625rem]">
+                    {article.body.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
                   </div>
                 )}
 
-                {/* Key Reflection Points */}
+                {/* Key Takeaways */}
                 <div className="rounded-[22px] border border-line bg-mist/50 p-6 sm:p-8">
                   <h2 className="font-display text-[1.5rem] leading-snug text-ink">
-                    Key reflection points
+                    Key takeaways
                   </h2>
                   <ul className="mt-5 space-y-3">
                     {article.takeaways.map((point) => (
@@ -227,59 +215,15 @@ export default async function ArticleDetailPage({
                   </ul>
                 </div>
 
-                {/* Further Reading / References */}
-                <section
-                  aria-labelledby="references-heading"
-                  className="rounded-[22px] border border-line bg-ivory p-6 sm:p-8"
-                >
-                  <div className="mb-3 flex items-center gap-2.5 text-primary">
-                    <BookOpen aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-                    <h2
-                      id="references-heading"
-                      className="font-display text-[1.45rem] leading-snug text-ink"
-                    >
-                      Further reading &amp; references
-                    </h2>
-                  </div>
-
-                  {article.references.length > 0 ? (
-                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-ink">
-                      {article.references.map((ref) => (
-                        <li key={ref.title}>
-                          {ref.url ? (
-                            <a
-                              href={ref.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary underline underline-offset-4 hover:text-ink"
-                            >
-                              {ref.title}
-                            </a>
-                          ) : (
-                            <span>{ref.title}</span>
-                          )}
-                          {ref.source ? ` — ${ref.source}` : ""}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-2 text-sm leading-[1.7] text-muted-ink">
-                      Curated references from recognised health organisations
-                      and research reviews will accompany the full article when
-                      published.
-                    </p>
-                  )}
-                </section>
-
                 <p className="text-xs leading-relaxed text-muted-ink">
-                  Shared for general education and wellness awareness. Visit our{" "}
+                  {article.disclaimer}{" "}
                   <Link
                     href="/disclaimer"
                     className="font-medium text-primary underline underline-offset-4 hover:text-ink"
                   >
-                    Disclaimer
-                  </Link>{" "}
-                  for full service information.
+                    Read Disclaimer
+                  </Link>
+                  .
                 </p>
               </div>
 
@@ -321,7 +265,7 @@ export default async function ArticleDetailPage({
         </section>
       </article>
 
-      {/* Related Guides */}
+      {/* Related Articles */}
       <section
         aria-labelledby="related-articles-heading"
         className="border-t border-line/80 bg-ivory py-14 sm:py-20"
@@ -329,8 +273,8 @@ export default async function ArticleDetailPage({
         <Container>
           <SectionHeading
             id="related-articles-heading"
-            eyebrow="Continue Exploring"
-            title="Related guides"
+            eyebrow="Continue Reading"
+            title="Related articles"
           />
 
           <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -343,7 +287,7 @@ export default async function ArticleDetailPage({
                 href={`/resources/${item.slug}`}
                 reviewStatus={item.reviewStatus}
                 publishedAt={item.publishedAt}
-                readingTimeMinutes={calculateReadingTimeMinutes(item.body)}
+                readingTimeMinutes={calculateReadingTimeMinutes(item)}
                 audience={item.audience}
               />
             ))}

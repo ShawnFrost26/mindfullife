@@ -116,7 +116,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
             <strong className="font-semibold text-ink">
               {filteredArticles.length}
             </strong>{" "}
-            of {articles.length} {articles.length === 1 ? "guide" : "guides"}
+            of {articles.length} {articles.length === 1 ? "article" : "articles"}
             {selectedPillar !== "All" ? ` in ${selectedPillar}` : ""}
           </p>
         </div>
@@ -211,7 +211,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
           </h3>
           <p className="mx-auto mt-2.5 max-w-[46ch] text-sm leading-relaxed text-muted-ink">
             Try a different keyword or clear the active category filter to view
-            all upcoming guides.
+            all published articles.
           </p>
           {hasActiveFilters ? (
             <div className="mt-6">
