@@ -10,7 +10,7 @@ import { QualificationList } from "@/components/qualification-list";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { TrustStrip } from "@/components/trust-strip";
-import { draftArticles } from "@/lib/articles";
+import { getDiversePreviewArticles } from "@/lib/articles";
 import { createPageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
@@ -43,7 +43,7 @@ const approachSteps = [
 export default function HomePage() {
   const featuredServicesPrimary = services.slice(0, 2);
   const featuredServicesSecondary = services.slice(2, 5);
-  const featuredArticles = draftArticles.slice(0, 3);
+  const featuredArticles = getDiversePreviewArticles(3);
 
   return (
     <>

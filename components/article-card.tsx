@@ -10,6 +10,8 @@ interface ArticleCardProps {
   href: string;
   reviewStatus: ArticleReviewStatus;
   publishedAt?: string | null;
+  readingTimeMinutes?: number | null;
+  audience?: string;
   className?: string;
 }
 
@@ -24,6 +26,8 @@ export function ArticleCard({
   href,
   reviewStatus,
   publishedAt,
+  readingTimeMinutes,
+  audience,
   className,
 }: ArticleCardProps) {
   const isPublished = reviewStatus === "Published" && Boolean(publishedAt);
@@ -45,7 +49,7 @@ export function ArticleCard({
         </span>
         {!isPublished ? (
           <span className="inline-flex items-center rounded-full border border-mauve/55 bg-[#F9F2F6] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#6E3B56]">
-            {reviewStatus === "Draft" ? "Draft brief" : "Coming soon"}
+            {reviewStatus === "Draft" ? "Draft brief · Coming soon" : reviewStatus}
           </span>
         ) : null}
       </div>
@@ -58,11 +62,24 @@ export function ArticleCard({
         {summary}
       </p>
 
-      <div className="mt-6 flex items-center justify-between gap-4 border-t border-line/70 pt-4 text-sm">
+      {audience ? (
+        <p className="mt-4 text-xs text-muted-ink">
+          <span className="font-medium text-ink">Intended for:</span> {audience}
+        </p>
+      ) : null}
+
+      <div className="mt-5 flex items-center justify-between gap-4 border-t border-line/70 pt-4 text-sm">
         <span className="text-xs text-muted-ink">
-          {isPublished ? publishedAt : "Awaiting clinical review"}
+          {isPublished
+            ? [
+                publishedAt,
+                readingTimeMinutes ? `${readingTimeMinutes} min read` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")
+            : "Awaiting clinical review"}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-medium text-primary">
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-primary">
           <span>{isPublished ? "Read article" : "View outline"}</span>
           <ArrowRight
             aria-hidden="true"
