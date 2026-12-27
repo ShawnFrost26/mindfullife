@@ -1,215 +1,277 @@
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
+import { EditorialVisual } from "@/components/editorial-visual";
+import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { Notice } from "@/components/notice";
-import { PageHero } from "@/components/page-hero";
+import { QualificationList } from "@/components/qualification-list";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
+import { TrustStrip } from "@/components/trust-strip";
 import { draftArticles } from "@/lib/articles";
 import { createPageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/services";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
-  title: "Phase 1 Foundation & Design System | Mindful Life with Dr Sumona",
+  title: "Mindful Life with Dr Sumona | Relationship, Family & Wellness Support",
   description:
-    "Temporary Phase 1 preview of the Mindful Life with Dr Sumona design system, typography, colour palette, navigation shell, and reusable components.",
+    "Explore supportive online sessions, family guidance, caregiver support and workplace well-being resources with Dr Sumona Paul. For individuals and families across India.",
   path: "/",
 });
 
-const colorTokens = [
-  { name: "Deep Plum Ink", token: "--ink", hex: "#2E263D", swatch: "bg-ink", usage: "Main headings & body text (13.6:1 on Ivory)" },
-  { name: "Deep Lavender", token: "--primary", hex: "#5B4B75", swatch: "bg-primary", usage: "Primary buttons, links, accents (7.8:1 w/ white)" },
-  { name: "Dusty Lavender", token: "--lavender", hex: "#9686B0", swatch: "bg-lavender", usage: "Decorative accents, icons & hover borders" },
-  { name: "Lavender Mist", token: "--mist", hex: "#EFEBF5", swatch: "bg-mist", usage: "Soft lilac section backgrounds" },
-  { name: "Lavender Ivory", token: "--ivory", hex: "#FAF8FC", swatch: "bg-ivory", usage: "Airy main page background" },
-  { name: "Paper", token: "--paper", hex: "#FFFFFF", swatch: "bg-paper", usage: "Cards & content surfaces" },
-  { name: "Dusty Mauve", token: "--mauve", hex: "#C399AE", swatch: "bg-mauve", usage: "Small warm accent only (5.8:1 on Ink)" },
-  { name: "Muted Plum", token: "--muted", hex: "#6E6480", swatch: "bg-muted", usage: "Secondary text (5.2:1 on Ivory, 4.7:1 on Mist)" },
-  { name: "Muted Ink (AAA)", token: "--muted-ink", hex: "#5B516D", swatch: "bg-muted-ink", usage: "Crisp secondary copy (7.0:1 on Ivory, 6.3:1 on Mist)" },
-  { name: "Lavender Border", token: "--line", hex: "#E0D9EA", swatch: "bg-line", usage: "Subtle borders & dividers" },
-];
+const approachSteps = [
+  {
+    number: "01",
+    title: "Begin with context",
+    text: "Understand what is happening in your circumstances without judgement or pressure to label your experience.",
+  },
+  {
+    number: "02",
+    title: "Clarify scope & suitability",
+    text: "Distinguish clearly between counselling, coaching, psychoeducation or wellness education, and whether online support fits.",
+  },
+  {
+    number: "03",
+    title: "Agree on a realistic next step",
+    text: "Focus on practical, respectful ways forward—or identify when an in-person or specialist referral is more appropriate.",
+  },
+] as const;
 
-const plannedRoutes = [
-  { label: "Home (Phase 2)", href: "/" },
-  { label: "About Dr Sumona (Phase 2)", href: "/about" },
-  { label: "Support Areas Overview (Phase 3)", href: "/support" },
-  { label: "Couples & Parenting (Phase 3)", href: "/support/couples-parenting" },
-  { label: "Child Development & Parent Support (Phase 3)", href: "/support/child-development" },
-  { label: "Caregivers & Family Support (Phase 3)", href: "/support/caregivers-family" },
-  { label: "Professional Stress & Burnout (Phase 3)", href: "/support/workplace-wellbeing" },
-  { label: "Individual Wellness (Phase 3)", href: "/support/individual-wellness" },
-  { label: "How Online Support Works (Phase 3)", href: "/how-online-support-works" },
-  { label: "Resources Library (Phase 4)", href: "/resources" },
-  { label: "Sample Article Draft Brief (Phase 4)", href: "/resources/conversations-to-have-before-marriage" },
-  { label: "Contact & Enquiry Preview (Phase 4)", href: "/contact" },
-  { label: "Emergency Support (Phase 4)", href: "/emergency-support" },
-  { label: "Privacy Notice Draft (Phase 4)", href: "/privacy" },
-  { label: "Website Terms Draft (Phase 4)", href: "/terms" },
-  { label: "Disclaimer Draft (Phase 4)", href: "/disclaimer" },
-];
+export default function HomePage() {
+  const featuredServicesPrimary = services.slice(0, 2);
+  const featuredServicesSecondary = services.slice(2, 5);
+  const featuredArticles = draftArticles.slice(0, 3);
 
-/**
- * TEMPORARY Phase 1 Foundation & Design System Preview.
- * The actual Homepage (docs/05-page-home.md) will replace this page in Phase 2.
- */
-export default function FoundationPreviewPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Phase 1 — Design System Preview"
-        title="Mindful Life with Dr Sumona — Foundation & UI Kit"
-        description="This temporary landing page previews the colour palette, editorial typography, spacing rhythm, global navigation, footer, and reusable components before Phase 2 builds the actual homepage."
-        breadcrumbs={[{ label: "Home (Phase 1 Preview)" }]}
-        actions={
-          <>
-            <Button href="/support" variant="primary" size="lg">
-              Inspect Placeholder Routes
-            </Button>
-            <Button href="/emergency-support" variant="secondary" size="lg">
-              Check Emergency Support
-            </Button>
-          </>
-        }
-        microcopy="Next.js App Router · TypeScript · Tailwind CSS v4 · Lucide React"
-      />
-
-      {/* Colour Palette */}
-      <section className="py-14 sm:py-20 lg:py-24">
+      {/* 1. Editorial Hero Section */}
+      <section className="relative overflow-hidden border-b border-line/80 bg-ivory py-12 sm:py-18 lg:py-24">
         <Container>
-          <SectionHeading
-            eyebrow="Design Tokens"
-            title="Lavender colour palette"
-            description="Refined, calm lavender palette with deep plum-slate typography. Every text pairing meets WCAG 2.2 AA contrast (and most meet AAA) across Ivory, Mist, and Paper."
-          />
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                Mindful Life with Dr Sumona
+              </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {colorTokens.map((item) => (
-              <div
-                key={item.token}
-                className="overflow-hidden rounded-[16px] border border-line bg-paper"
-              >
-                <div className={`h-20 w-full border-b border-line/60 ${item.swatch}`} />
-                <div className="p-4">
-                  <p className="font-medium text-ink">{item.name}</p>
-                  <p className="mt-0.5 font-mono text-xs text-muted-ink">
-                    {item.hex} · {item.token}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-ink">
-                    {item.usage}
-                  </p>
-                </div>
+              <h1 className="font-display text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-balance text-ink sm:text-[3rem] lg:text-[3.65rem]">
+                Support for the relationships, responsibilities and transitions
+                that shape your life.
+              </h1>
+
+              <p className="mt-6 max-w-[58ch] text-base leading-[1.72] text-muted-ink sm:text-[1.125rem]">
+                Life can ask a lot of us—as partners, parents, caregivers and
+                professionals. Mindful Life offers a thoughtful space to explore
+                challenges, build practical coping skills and move forward with
+                greater understanding.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <Button href="/support" variant="primary" size="lg">
+                  Explore Support
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
+                </Button>
+                <Button href="/about" variant="secondary" size="lg">
+                  About Dr Sumona
+                </Button>
+              </div>
+
+              <p className="mt-6 text-sm leading-relaxed text-muted-ink">
+                Online support and educational resources for individuals and
+                families across India.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              {/* TODO: Replace with client-approved natural-light editorial photograph */}
+              <EditorialVisual variant="hero" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2. Trust Strip */}
+      <TrustStrip />
+
+      {/* 3. Support Areas — Balanced asymmetrical 2 + 3 editorial grid */}
+      <section
+        aria-labelledby="support-areas-heading"
+        className="bg-ivory py-16 sm:py-22 lg:py-28"
+      >
+        <Container>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              id="support-areas-heading"
+              eyebrow="Support Areas"
+              title="Find the support that speaks to you"
+              description="Different stages of life bring different pressures. Explore the area that feels closest to what you or your family are navigating."
+            />
+            <Button
+              href="/support"
+              variant="text"
+              className="shrink-0 self-start text-[0.95rem] lg:self-end"
+            >
+              View all support areas
+              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
+            </Button>
+          </div>
+
+          <div className="mt-11 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-6">
+            {featuredServicesPrimary.map((service) => (
+              <div key={service.slug} className="lg:col-span-3">
+                <ServiceCard
+                  title={service.title}
+                  description={service.shortDescription}
+                  href={service.href}
+                  ctaLabel={service.ctaLabel}
+                  iconName={service.iconName}
+                  className="bg-paper sm:p-8"
+                />
+              </div>
+            ))}
+
+            {featuredServicesSecondary.map((service) => (
+              <div key={service.slug} className="lg:col-span-2">
+                <ServiceCard
+                  title={service.title}
+                  description={service.shortDescription}
+                  href={service.href}
+                  ctaLabel={service.ctaLabel}
+                  iconName={service.iconName}
+                />
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Typography & Buttons */}
-      <section className="border-y border-line/80 bg-mist/45 py-14 sm:py-20 lg:py-24">
-        <Container className="space-y-14">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Typography"
-                title="DM Serif Display paired with DM Sans"
-                description="Editorial display headings with calm, legible body copy constrained to approximately 60–75 characters per line for comfortable reading on mobile and desktop."
-              />
-              <div className="mt-6 space-y-3 rounded-[20px] border border-line bg-paper p-6">
-                <p className="font-display text-3xl text-ink sm:text-4xl">
-                  Calm, grounded, human-centred design.
-                </p>
-                <p className="max-w-[65ch] text-base leading-[1.7] text-muted-ink">
-                  Body copy sample (16px / 1.7 line height): Short paragraphs,
-                  descriptive headings, and plain English help visitors understand
-                  available support without judgement or overwhelm.
-                </p>
-              </div>
+      {/* 4. Our Approach */}
+      <section
+        aria-labelledby="approach-heading"
+        className="border-y border-line/80 bg-mist/55 py-16 sm:py-22 lg:py-28"
+      >
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="order-2 lg:order-1 lg:col-span-5">
+              {/* TODO: Replace with approved calm editorial illustration or natural-light photo */}
+              <EditorialVisual variant="approach" />
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="order-1 lg:order-2 lg:col-span-7">
               <SectionHeading
-                eyebrow="Controls"
-                title="Button variants"
-                as="h3"
-                description="48px minimum touch target height, 12px radius, subtle transitions, and visible focus rings."
+                id="approach-heading"
+                eyebrow="A Thoughtful Approach, Centred on You"
+                title="Support should begin with understanding—not judgement."
+                description="There is no single way to navigate relationships, family responsibilities or work-related stress. The first step is to understand what is happening in your circumstances, what kind of support may be appropriate, and whether an online session is suitable. The approach is collaborative, respectful and mindful of individual needs."
               />
-              <div className="mt-6 flex flex-wrap items-center gap-3 rounded-[20px] border border-line bg-paper p-6">
-                <Button variant="primary">Primary Action</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="text">Text link</Button>
-                <Button variant="primary" disabled>
-                  Disabled
+
+              <ol className="mt-8 space-y-5 border-t border-lavender/30 pt-8">
+                {approachSteps.map((step) => (
+                  <li key={step.number} className="flex items-start gap-4">
+                    <span className="mt-0.5 font-display text-lg leading-none text-primary">
+                      {step.number}
+                    </span>
+                    <div>
+                      <h3 className="text-[0.98rem] font-semibold text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 max-w-[56ch] text-sm leading-[1.65] text-muted-ink">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-9">
+                <Button href="/how-online-support-works" variant="secondary" size="lg">
+                  Learn How Online Support Works
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
                 </Button>
               </div>
             </div>
           </div>
+        </Container>
+      </section>
 
-          {/* Notices */}
-          <div className="space-y-4">
-            <SectionHeading eyebrow="Callouts" title="Notice component variants" as="h3" />
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <Notice variant="info" title="Informational notice">
-                <p>General context, process expectations, or helpful guidance.</p>
-              </Notice>
-              <Notice variant="boundary" title="Service boundary notice">
-                <p>
-                  Clearly distinguishes psychoeducation, coaching, counselling, and
-                  medical consultation.
+      {/* 5. Meet Dr Sumona Paul */}
+      <section
+        aria-labelledby="meet-doctor-heading"
+        className="bg-paper py-16 sm:py-22 lg:py-28"
+      >
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="mx-auto w-full max-w-[340px] lg:col-span-4 lg:max-w-none">
+              {/* TODO: Replace with client-approved portrait of Dr Sumona Paul (docs/03, docs/06) */}
+              <EditorialVisual
+                variant="portrait-placeholder"
+                caption="Profile photography will be added after client approval."
+              />
+            </div>
+
+            <div className="lg:col-span-8">
+              <SectionHeading
+                id="meet-doctor-heading"
+                eyebrow={`Meet ${siteConfig.doctor.publicName}`}
+                title="A medical and healthcare perspective, with a focus on the human experience."
+                description={
+                  <p>
+                    {siteConfig.doctor.summary} Her professional interests for
+                    this platform include relationships, parenting, caregiver
+                    support, workplace well-being and emotional resilience.
+                  </p>
+                }
+              />
+
+              <div className="mt-8">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-ink">
+                  Supplied Qualifications
                 </p>
-              </Notice>
-              <Notice variant="draft" title="Draft / review status">
-                <p>
-                  Used for editorial outlines and placeholder pages pending client
-                  review before launch.
+                <QualificationList compact showNote={false} />
+                <p className="mt-3 max-w-[65ch] text-xs leading-relaxed text-muted-ink">
+                  Exact certificate wording and any applicable registration
+                  details are pending client confirmation before public launch.
                 </p>
-              </Notice>
-              <Notice variant="urgent" title="Urgent / emergency context">
-                <p>
-                  Reserved for the Emergency Support page and genuinely urgent
-                  safety notes — never used as a loud banner on every page.
-                </p>
-              </Notice>
+              </div>
+
+              <div className="mt-9">
+                <Button href="/about" variant="primary" size="lg">
+                  Read About Dr Sumona
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Service Cards Preview */}
-      <section className="py-14 sm:py-20 lg:py-24">
+      {/* 6. Resources Preview */}
+      <section
+        aria-labelledby="resources-preview-heading"
+        className="border-t border-line/80 bg-ivory py-16 sm:py-22 lg:py-28"
+      >
         <Container>
-          <SectionHeading
-            eyebrow="Component Preview"
-            title="ServiceCard (3 of 5 shown)"
-            description="Wired to typed service definitions in lib/services.ts and routed to functional Phase 3 placeholders."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 3).map((service) => (
-              <ServiceCard
-                key={service.slug}
-                title={service.title}
-                description={service.shortDescription}
-                href={service.href}
-                ctaLabel={service.ctaLabel}
-                iconName={service.iconName}
-              />
-            ))}
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              id="resources-preview-heading"
+              eyebrow="Learn, Reflect and Take a Next Step"
+              title="Small insights can open up new ways of thinking."
+              description="Explore accessible articles and resources on relationships, parenting, caregiving and workplace well-being. Content is intended for general education and should not replace individual professional assessment or care."
+            />
+            <Button
+              href="/resources"
+              variant="text"
+              className="shrink-0 self-start text-[0.95rem] lg:self-end"
+            >
+              Browse Resources
+              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
+            </Button>
           </div>
-        </Container>
-      </section>
 
-      {/* Article Cards Preview */}
-      <section className="border-t border-line/80 bg-mist/35 py-14 sm:py-20 lg:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Component Preview"
-            title="ArticleCard (draft editorial briefs)"
-            description="All starter briefs from docs/25 remain honestly labelled as awaiting clinical review — no fake reading times, dates, or reviewer names."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {draftArticles.map((article) => (
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+            {featuredArticles.map((article) => (
               <ArticleCard
                 key={article.slug}
                 title={article.title}
@@ -221,41 +283,49 @@ export default function FoundationPreviewPage() {
               />
             ))}
           </div>
+
+          <p className="mt-6 text-xs leading-relaxed text-muted-ink">
+            Note: Resource entries shown above are editorial draft outlines from
+            our starter plan and are awaiting clinical review prior to
+            publication.
+          </p>
         </Container>
       </section>
 
-      {/* Route Directory */}
-      <section className="border-t border-line/80 py-14 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Architecture Verification"
-            title="All documented routes scaffolded"
-            description="Every route from docs/04-site-map-and-user-flows.md resolves to a working placeholder page with consistent header, footer, breadcrumbs, and emergency pathway."
-          />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {plannedRoutes.map((route) => (
-              <li key={route.href}>
-                <Link
-                  href={route.href}
-                  className="block rounded-[14px] border border-line bg-paper px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-lavender/75 hover:bg-mist/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  {route.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
+      {/* 7. Enquiry CTA */}
       <CTASection
-        eyebrow="Component Preview"
-        title="CTASection component ready for Phases 2–4"
-        description="Non-coercive call-to-action band supporting ivory, mist, and deep lavender surface tones."
+        eyebrow="A First Conversation"
+        title="Not sure where to begin?"
+        description="You can send a general enquiry and share which area of support you would like to know more about. Please do not include detailed medical history or urgent information in the website form."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
-        secondaryAction={{ label: "Explore Support", href: "/support" }}
-        note="This website is not an emergency service. For urgent help, visit the Emergency Support page."
+        secondaryAction={{ label: "How Online Support Works", href: "/how-online-support-works" }}
         tone="mist"
       />
+
+      {/* 8. Closing Emergency Disclaimer */}
+      <section aria-label="Service limitations and emergency notice" className="bg-ivory py-10 sm:py-12">
+        <Container size="narrow">
+          <Notice variant="boundary" title="Important notice on online support">
+            <p>
+              Online support may not be suitable for every concern. This website
+              is not an emergency service. If you or someone else is in
+              immediate danger, please call{" "}
+              <a
+                href={siteConfig.emergency.immediate.href}
+                className="font-semibold text-primary underline underline-offset-4 hover:text-ink"
+              >
+                {siteConfig.emergency.immediate.number}
+              </a>{" "}
+              or go to the nearest emergency department.{" "}
+              <EmergencySupportLink
+                variant="inline"
+                label="Visit Emergency Support"
+                className="ml-1"
+              />
+            </p>
+          </Notice>
+        </Container>
+      </section>
     </>
   );
 }
