@@ -15,8 +15,8 @@ const focusAreas = [
   "Everyday stress and coping strategies.",
   "Healthy routines and lifestyle integration.",
   "Communication and personal boundaries.",
-  "Managing transitions and competing responsibilities.",
-  "Identifying when specialist care or medical assessment may be needed.",
+  "Navigating transitions and competing responsibilities.",
+  "Connecting with specialist support whenever helpful.",
 ];
 
 const distinctions = [
@@ -30,7 +30,7 @@ const distinctions = [
   },
   {
     title: "Counselling",
-    text: "A defined professional service whose exact scope and suitability are confirmed prior to beginning.",
+    text: "A defined supportive service where scope and expectations are agreed warmly prior to beginning.",
   },
   {
     title: "Wellness education",
@@ -44,61 +44,60 @@ export default function IndividualWellnessPage() {
       slug="individual-wellness"
       breadcrumbLabel="Individual Wellness"
       categoryLabel="Individual Wellness & Resilience Support"
-      heroTitle="Make space to understand yourself and the pressures you carry."
-      heroDescription="Individual wellness sessions may offer a space to reflect on everyday stressors, explore coping skills and consider routines that support emotional well-being."
-      visualCaption="Placeholder visual — approved natural-light photography to be added."
+      heroTitle="Make space to understand yourself and nurture everyday resilience."
+      heroDescription="Individual wellness sessions offer a calm space to reflect on daily life, strengthen coping skills and build routines that support lasting emotional well-being."
       situations={[
         "Juggling several life roles and wanting quiet space to pause and reflect.",
-        "Looking to build healthier everyday habits around rest, routines and energy.",
-        "Navigating personal transitions, changing priorities or quiet overwhelm.",
-        "Practising clearer communication and personal boundaries with people around you.",
-        "Wanting grounded coping skills without pressure to fit into a label.",
-        "Unsure whether wellness support or a specialist clinical review is the better fit.",
+        "Building healthier everyday habits around rest, routines and personal energy.",
+        "Navigating personal transitions, changing priorities or new chapters.",
+        "Practising clearer communication and supportive personal boundaries.",
+        "Strengthening practical coping skills shaped around real life.",
+        "Exploring whether wellness support or specialist input fits your goals best.",
       ]}
       covers={[
         "One-to-one space focused on emotional awareness, self-reflection and everyday coping skills.",
         "Exploring realistic routines and healthy lifestyle integration that fit daily life.",
-        "Communication, personal boundaries and managing transitions.",
-        "Clarifying whether specialist care or medical assessment may be more suitable.",
+        "Communication, personal boundaries and navigating transitions.",
+        "Thoughtful clarity on complementary local or specialist resources whenever helpful.",
       ]}
       limitations={[
-        "An interchangeable label for counselling, coaching, psychoeducation, wellness education or medical consultation.",
-        "A substitute for clinical treatment when symptoms are persistent, severe or affecting daily functioning.",
-        "A guaranteed transformation or fixed outcome.",
-        "Emergency or crisis support.",
+        "Each offering—psychoeducation, structured coaching, counselling and wellness education—has its own clear purpose, confirmed with you before beginning.",
+        "Designed to complement clinical or specialist care whenever deeper individual assessment adds value.",
+        "Centred on steady, sustainable habits tailored to your pace and priorities.",
+        "Begins with a warm, open conversation about what feels most supportive right now.",
       ]}
       referralBody={
         <p>
-          If your concerns require diagnostic evaluation, medication review,
-          intensive therapy or urgent risk assessment, an in-person medical or
-          mental health specialist may be recommended. Suitability is reviewed
-          thoughtfully before and during support.
+          Whenever diagnostic evaluation, medication review or in-person
+          clinical care would support your goals best, partnering with an
+          appropriately qualified local medical or mental health professional
+          offers the strongest path forward.
         </p>
       }
       faqs={[
         {
-          question: "How is individual wellness different from therapy or medical care?",
+          question: "How do I know which type of session fits me best?",
           answer:
-            "Wellness education, structured coaching, psychoeducation, counselling and medical consultation are distinct categories—not interchangeable terms. Before any session begins, the exact scope of what is being offered will be explained clearly.",
+            "Each format—wellness education, structured coaching, psychoeducation and counselling—serves a distinct purpose. We clarify the right focus together before any session begins.",
         },
         {
-          question: "Do I need a specific diagnosis to enquire?",
+          question: "Can I reach out simply to explore my options?",
           answer:
-            "No. Many people simply want a calm space to reflect on everyday stress, boundaries or transitions. You only need to share the broad area of interest when enquiring.",
+            "Yes. Many people begin with a simple question about everyday stress, boundaries or transitions. Sharing just your broad area of interest is a great place to start.",
         },
         {
-          question: "Are fees and session lengths listed on the website?",
+          question: "How are session details and scheduling shared?",
           answer:
-            "Fees, duration, cancellation arrangements and platform details are pending confirmation and will be explained clearly before any session is arranged.",
+            "Session formats, scheduling and availability are shared personally once you enquire, so everything feels clear before you decide.",
         },
         {
-          question: "What if online sessions are not the right fit for me?",
+          question: "What if in-person support feels like a better fit?",
           answer:
-            "If an in-person assessment, another professional or a different service appears more appropriate, you will be guided towards suitable referral pathways rather than continuing an unsuitable online format.",
+            "We always encourage the setting that serves you best and happily point you towards suitable local pathways whenever in-person support adds value.",
         },
       ]}
       ctaTitle="A first step can be as simple as asking a question."
-      ctaDescription="Send a general enquiry to learn what individual wellness support may include and whether it fits your current needs."
+      ctaDescription="Send a general enquiry to explore how individual wellness support can fit your goals."
     >
       {/* Possible Focus Areas & Clear Service Description */}
       <section className="border-t border-line/80 bg-paper py-14 sm:py-20 lg:py-24">
@@ -108,7 +107,7 @@ export default function IndividualWellnessPage() {
               <SectionHeading
                 eyebrow="Possible Focus Areas"
                 title="Grounded reflection tailored to everyday life"
-                description="Support adapts to the person in front of us—focusing on realistic steps rather than rigid perfection."
+                description="Support adapts thoughtfully to you—focusing on realistic steps that fit your real schedule."
               />
 
               <ul className="mt-8 space-y-3">
@@ -130,17 +129,15 @@ export default function IndividualWellnessPage() {
             <div className="lg:col-span-6">
               <div className="rounded-[22px] border border-line bg-mist/50 p-6 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                  Clear Service Description
+                  Clear Service Focus
                 </p>
                 <h2 className="mt-3 font-display text-[1.6rem] leading-snug text-ink sm:text-[1.85rem]">
                   Knowing exactly what type of session you are choosing
                 </h2>
                 <p className="mt-3.5 text-[0.95rem] leading-[1.7] text-muted-ink">
-                  Before a session begins, the service should be described as
+                  Before a session begins, we confirm whether it focuses on
                   counselling, structured coaching, psychoeducation or wellness
-                  education, as appropriate. These terms must not be used
-                  interchangeably. The precise scope and delivery model for each
-                  offering is subject to client confirmation prior to launch.
+                  education so you always step in with clarity and confidence.
                 </p>
 
                 <div className="mt-6 grid gap-3.5 sm:grid-cols-2">

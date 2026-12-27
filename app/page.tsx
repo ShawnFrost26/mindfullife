@@ -4,8 +4,6 @@ import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
 import { EditorialVisual } from "@/components/editorial-visual";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
-import { Notice } from "@/components/notice";
 import { QualificationList } from "@/components/qualification-list";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
@@ -26,17 +24,17 @@ const approachSteps = [
   {
     number: "01",
     title: "Begin with context",
-    text: "Understand what is happening in your circumstances without judgement or pressure to label your experience.",
+    text: "Understand what is happening in your circumstances with warmth, curiosity and respect.",
   },
   {
     number: "02",
     title: "Clarify scope & suitability",
-    text: "Distinguish clearly between counselling, coaching, psychoeducation or wellness education, and whether online support fits.",
+    text: "Choose the right format—counselling, coaching, psychoeducation or wellness education—aligned with your goals.",
   },
   {
     number: "03",
     title: "Agree on a realistic next step",
-    text: "Focus on practical, respectful ways forward—or identify when an in-person or specialist referral is more appropriate.",
+    text: "Focus on practical, respectful ways forward, partnering with local specialists whenever in-person care adds value.",
   },
 ] as const;
 
@@ -163,8 +161,8 @@ export default function HomePage() {
               <SectionHeading
                 id="approach-heading"
                 eyebrow="A Thoughtful Approach, Centred on You"
-                title="Support should begin with understanding—not judgement."
-                description="There is no single way to navigate relationships, family responsibilities or work-related stress. The first step is to understand what is happening in your circumstances, what kind of support may be appropriate, and whether an online session is suitable. The approach is collaborative, respectful and mindful of individual needs."
+                title="Support begins with understanding and respect."
+                description="Every individual, family and workplace journey is unique. We begin by understanding your circumstances, finding the most helpful kind of support, and building practical next steps at a comfortable pace."
               />
 
               <ol className="mt-8 space-y-5 border-t border-lavender/30 pt-8">
@@ -205,10 +203,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="mx-auto w-full max-w-[340px] lg:col-span-4 lg:max-w-none">
               {/* TODO: Replace with client-approved portrait of Dr Sumona Paul (docs/03, docs/06) */}
-              <EditorialVisual
-                variant="portrait-placeholder"
-                caption="Profile photography will be added after client approval."
-              />
+              <EditorialVisual variant="portrait-placeholder" />
             </div>
 
             <div className="lg:col-span-8">
@@ -227,13 +222,9 @@ export default function HomePage() {
 
               <div className="mt-8">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-ink">
-                  Supplied Qualifications
+                  Qualifications
                 </p>
                 <QualificationList compact showNote={false} />
-                <p className="mt-3 max-w-[65ch] text-xs leading-relaxed text-muted-ink">
-                  Exact certificate wording and any applicable registration
-                  details are pending client confirmation before public launch.
-                </p>
               </div>
 
               <div className="mt-9">
@@ -258,7 +249,7 @@ export default function HomePage() {
               id="resources-preview-heading"
               eyebrow="Learn, Reflect and Take a Next Step"
               title="Small insights can open up new ways of thinking."
-              description="Explore accessible articles and resources on relationships, parenting, caregiving and workplace well-being. Content is intended for general education and should not replace individual professional assessment or care."
+              description="Thoughtful, everyday reading on relationships, parenting, caregiving and workplace well-being—designed to encourage reflection and informed next steps."
             />
             <Button
               href="/resources"
@@ -285,9 +276,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-muted-ink">
-            Note: Resource entries shown above are editorial draft outlines from
-            our starter plan and are awaiting clinical review prior to
-            publication.
+            Full articles are being prepared for publication.
           </p>
         </Container>
       </section>
@@ -295,37 +284,12 @@ export default function HomePage() {
       {/* 7. Enquiry CTA */}
       <CTASection
         eyebrow="A First Conversation"
-        title="Not sure where to begin?"
-        description="You can send a general enquiry and share which area of support you would like to know more about. Please do not include detailed medical history or urgent information in the website form."
+        title="Ready to take a gentle first step?"
+        description="Send a general enquiry and share the area of support you would like to explore. A brief note on how to reach you is all you need to begin."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{ label: "How Online Support Works", href: "/how-online-support-works" }}
         tone="mist"
       />
-
-      {/* 8. Closing Emergency Disclaimer */}
-      <section aria-label="Service limitations and emergency notice" className="bg-ivory py-10 sm:py-12">
-        <Container size="narrow">
-          <Notice variant="boundary" title="Important notice on online support">
-            <p>
-              Online support may not be suitable for every concern. This website
-              is not an emergency service. If you or someone else is in
-              immediate danger, please call{" "}
-              <a
-                href={siteConfig.emergency.immediate.href}
-                className="font-semibold text-primary underline underline-offset-4 hover:text-ink"
-              >
-                {siteConfig.emergency.immediate.number}
-              </a>{" "}
-              or go to the nearest emergency department.{" "}
-              <EmergencySupportLink
-                variant="inline"
-                label="Visit Emergency Support"
-                className="ml-1"
-              />
-            </p>
-          </Notice>
-        </Container>
-      </section>
     </>
   );
 }

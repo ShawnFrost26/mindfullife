@@ -76,7 +76,7 @@ export const localArticleRecords: ArticleRecord[] = [
     slug: "conversations-to-have-before-marriage",
     title: "Conversations to Have Before Marriage",
     summary:
-      "A practical editorial outline covering expectations, family relationships, finances, boundaries and shared values before marriage.",
+      "A practical guide covering expectations, family relationships, finances, boundaries and shared values before marriage.",
     pillar: "Relationship Alignment",
     audience: "Engaged couples",
     readerQuestion: "What topics can couples discuss before marriage?",
@@ -116,7 +116,7 @@ export const localArticleRecords: ArticleRecord[] = [
     slug: "listening-during-a-difficult-conversation",
     title: "Listening During a Difficult Conversation",
     summary:
-      "An editorial brief exploring attentive listening, clarifying questions, pausing when overwhelmed and recognising unsafe conversations.",
+      "A thoughtful guide exploring attentive listening, clarifying questions, taking calm pauses and building safe conversations.",
     pillar: "Relationship Alignment",
     audience: "Couples",
     readerQuestion: "How can partners listen more thoughtfully when a conversation becomes tense?",
@@ -235,12 +235,12 @@ export const localArticleRecords: ArticleRecord[] = [
     slug: "supporting-child-needs-and-parent-wellbeing",
     title: "Supporting a Child's Needs While Caring for Your Own Well-being",
     summary:
-      "An editorial brief for parents navigating developmental or behavioural needs while protecting their own steadiness and support.",
+      "A guide for parents navigating developmental or behavioural needs while nurturing their own steadiness and support.",
     pillar: "Child Development & Parent Support",
     audience: "Parents of children with developmental or behavioural needs",
     readerQuestion: "How can parents support a child thoughtfully while also caring for themselves?",
     intro:
-      "Supporting a child who is finding parts of everyday life challenging can bring uncertainty, extra planning and emotional fatigue. This draft brief outlines practical ways families can care for both the child and the adults supporting them.",
+      "Supporting a child who is finding parts of everyday life challenging can bring uncertainty, extra planning and emotional fatigue. This upcoming guide explores practical ways families can care for both the child and the adults supporting them.",
     outline: [
       "Acknowledging uncertainty and mixed feelings without blame",
       "Building practical, predictable family routines",
@@ -275,7 +275,7 @@ export const localArticleRecords: ArticleRecord[] = [
     slug: "dementia-caregiving-everyday-communication",
     title: "Dementia Caregiving: Small Ways to Make Everyday Communication Easier",
     summary:
-      "Editorial brief on person-centred communication, dignity and discussing changes with a loved one's treating clinician.",
+      "A gentle guide to person-centred communication, dignity and collaborating with a loved one's treating clinician.",
     pillar: "Caregiver Resilience",
     audience: "Family caregivers",
     readerQuestion: "What gentle communication principles may help when caring for someone living with dementia?",
@@ -318,7 +318,7 @@ export const localArticleRecords: ArticleRecord[] = [
     audience: "Family caregivers",
     readerQuestion: "How can family caregivers recognise strain and protect their own sustainability?",
     intro:
-      "Caring for a loved one can be meaningful and exhausting at the same time. This draft brief explores the emotional load caregivers often carry and practical ways to bring shared care and support into the picture.",
+      "Caring for a loved one can be meaningful and exhausting at the same time. This upcoming guide explores the emotional load caregivers often carry and practical ways to bring shared care and support into the picture.",
     outline: [
       "Recognising the ongoing emotional and physical load of caregiving",
       "Common signs that additional support may be helpful",
@@ -353,7 +353,7 @@ export const localArticleRecords: ArticleRecord[] = [
     slug: "work-stress-difficulty-switching-off",
     title: "Work Stress and the Difficulty of Switching Off",
     summary:
-      "An editorial outline exploring workload boundaries, transition rituals, realistic recovery time and when to seek further support.",
+      "A practical guide exploring workload boundaries, transition rituals, realistic recovery time and supportive next steps.",
     pillar: "Workplace Well-being",
     audience: "Professionals",
     readerQuestion: "Why can it feel so difficult to disconnect from work, and what small shifts may help?",
@@ -398,7 +398,7 @@ export const localArticleRecords: ArticleRecord[] = [
     intro:
       "The word burnout is widely used, yet careful definitions matter. This planned guide explores work-related exhaustion with reference to authoritative frameworks, highlighting both workplace contributors and when clinical review may help.",
     outline: [
-      "Careful definition using authoritative references (subject to clinical review)",
+      "Careful definition grounded in authoritative references",
       "Distinguishing everyday tiredness from persistent work-related strain",
       "Workplace contributors alongside individual context",
       "Individual and organisational ways to respond thoughtfully",

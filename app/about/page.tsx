@@ -3,7 +3,6 @@ import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
 import { EditorialVisual } from "@/components/editorial-visual";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { QualificationList } from "@/components/qualification-list";
@@ -22,25 +21,25 @@ const coreValues = [
   {
     title: "Respect",
     description:
-      "Every person's experience deserves to be heard without assumptions or judgement.",
+      "Every person's experience deserves to be heard with openness, care and dignity.",
     Icon: HeartHandshake,
   },
   {
     title: "Clarity",
     description:
-      "People should understand what a service offers, what it does not offer, and when a different kind of care may be needed.",
+      "People feel supported when they understand what each offering focuses on and how local specialists can complement it.",
     Icon: Eye,
   },
   {
     title: "Practicality",
     description:
-      "Guidance should be relevant to everyday life, family contexts and workplace realities.",
+      "Guidance is grounded in everyday life, family contexts and workplace realities.",
     Icon: CheckCircle2,
   },
   {
     title: "Responsibility",
     description:
-      "Educational content should be reviewed, claims should be proportionate, and privacy should be treated with care.",
+      "Educational content is thoughtfully prepared, communicated with care, and respectful of personal privacy.",
     Icon: ShieldCheck,
   },
 ] as const;
@@ -49,22 +48,22 @@ const serviceCategories = [
   {
     label: "Psychoeducation",
     detail:
-      "General, evidence-informed information to help individuals, parents and caregivers better understand a concern. Not an individual diagnosis or treatment plan.",
+      "Accessible, evidence-informed learning designed to help individuals, parents and caregivers understand concerns clearly and plan thoughtful next steps.",
   },
   {
     label: "Coaching & structured guidance",
     detail:
-      "Goal-oriented conversations within an agreed, non-clinical scope focused on everyday strategies, communication and routines. Not a replacement for medical or psychological treatment.",
+      "Goal-oriented conversations focused on everyday strategies, communication habits, boundaries and practical routines.",
   },
   {
     label: "Counselling",
     detail:
-      "A defined supportive service whose exact scope, suitability and expectations are confirmed with the participant before sessions begin.",
+      "A defined supportive service where scope, expectations and suitability are agreed collaboratively before sessions begin.",
   },
   {
-    label: "Medical consultation",
+    label: "Wellness education",
     detail:
-      "A medical professional service subject to applicable registration, consent, identification, record-keeping and telemedicine requirements. Offered only where verified and approved.",
+      "Practical learning around rest, emotional resilience and sustainable lifestyle habits to support daily well-being.",
   },
 ] as const;
 
@@ -89,10 +88,7 @@ export default function AboutPage() {
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="mx-auto w-full max-w-[340px] lg:sticky lg:top-32 lg:col-span-4 lg:max-w-none">
               {/* TODO: Replace with client-approved portrait of Dr Sumona Paul */}
-              <EditorialVisual
-                variant="portrait-placeholder"
-                caption="Approved profile photograph pending client confirmation."
-              />
+              <EditorialVisual variant="portrait-placeholder" />
             </div>
 
             <div className="lg:col-span-8">
@@ -114,7 +110,7 @@ export default function AboutPage() {
                   well-being and individual emotional resilience. The intention
                   is to offer a respectful space where people can understand
                   their concerns, explore practical approaches and identify when
-                  additional or specialist care may be appropriate.
+                  additional or specialist care may add value.
                 </p>
               </div>
 
@@ -123,35 +119,7 @@ export default function AboutPage() {
                 <h3 className="font-display text-[1.5rem] leading-snug text-ink sm:text-[1.7rem]">
                   Qualifications
                 </h3>
-                <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted-ink">
-                  Presented plainly as supplied for draft review, without
-                  converting any diploma or background into an unverified
-                  regulated designation.
-                </p>
-
                 <QualificationList className="mt-5" showNote={false} />
-
-                <Notice
-                  variant="draft"
-                  title="Confirmation required before public launch"
-                  className="mt-6"
-                >
-                  <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed sm:text-[0.8125rem]">
-                    <li>
-                      Exact award names and abbreviations as printed on
-                      certificates.
-                    </li>
-                    <li>
-                      Medical registration body and registration number, where
-                      medical consultations are part of the launch scope.
-                    </li>
-                    <li>
-                      Whether any additional registration is relevant to the
-                      exact services delivered.
-                    </li>
-                    <li>Approved public designation and profile photograph.</li>
-                  </ul>
-                </Notice>
               </div>
             </div>
           </div>
@@ -232,17 +200,11 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <Notice variant="boundary" className="mt-6">
+              <Notice variant="info" className="mt-6">
                 <p>
-                  Educational articles and online support sessions do not
-                  replace in-person medical, developmental or specialist
-                  assessment when needed, and this website is not an emergency
-                  service.{" "}
-                  <EmergencySupportLink
-                    variant="inline"
-                    label="Emergency Support"
-                    className="ml-1"
-                  />
+                  Whenever in-person medical, developmental or specialist
+                  evaluation is helpful, we encourage partnering with qualified
+                  local professionals.
                 </p>
               </Notice>
             </div>
@@ -254,10 +216,9 @@ export default function AboutPage() {
       <CTASection
         eyebrow="Next Steps"
         title="Explore the kind of support that may be right for you."
-        description="Review the support areas to see what each offering covers, or send a general enquiry without sharing sensitive health details."
+        description="Review our support areas to see what each offering focuses on, or send a general enquiry to start the conversation."
         primaryAction={{ label: "Explore Support", href: "/support" }}
         secondaryAction={{ label: "Make an Enquiry", href: "/contact" }}
-        note="This website is not monitored for emergencies. If you need urgent help, call 112 in India or visit the Emergency Support page."
         tone="mist"
       />
     </>

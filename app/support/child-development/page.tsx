@@ -16,8 +16,8 @@ const parentSupportAreas = [
   "Reflecting on behaviour in the context of a child's age, environment and needs.",
   "Building supportive routines and communication at home.",
   "Navigating school conversations and family expectations.",
-  "Managing parental stress and uncertainty.",
-  "Understanding when an individual developmental, educational or medical assessment may be needed.",
+  "Caring for parental steadiness and confidence.",
+  "Planning thoughtful developmental, educational or medical consultations.",
 ];
 
 const referralProfessionals = [
@@ -32,9 +32,9 @@ const referralProfessionals = [
 
 const inclusiveCommitments = [
   "Describe children in respectful, strengths-based language.",
-  "Do not frame neurodivergence as a defect or use shame-based language.",
-  "Do not blame parents for developmental or behavioural differences.",
-  "Avoid identifiable child stories, photographs or case details on this website.",
+  "Celebrate neurodiversity and every child's individual pace.",
+  "Partner with parents using compassion, curiosity and encouragement.",
+  "Protect every child's privacy and dignity across the platform.",
 ];
 
 export default function ChildDevelopmentPage() {
@@ -44,42 +44,40 @@ export default function ChildDevelopmentPage() {
       breadcrumbLabel="Child Development & Parent Support"
       categoryLabel="Parent Psychoeducation & Structured Guidance"
       heroTitle="Understanding your child's needs starts with listening and learning."
-      heroDescription="When a child is finding things difficult, parents can have questions, worries and many different feelings. Parent support can offer a calm space to understand concerns, explore everyday strategies and consider the right next steps."
-      visualCaption="Placeholder visual — approved natural-light photography to be added."
+      heroDescription="When a child is navigating new challenges, parents deserve steady, respectful support. Parent guidance offers a calm space to understand questions, build everyday strategies and choose thoughtful next steps."
       situations={[
-        "Wondering how to make sense of questions about attention, activity or sensory needs.",
-        "Looking for calmer routines around homework, transitions, sleep or family mealtimes.",
-        "Preparing constructive questions before a school meeting or clinical consultation.",
-        "Balancing differing views and expectations among parents or extended family members.",
-        "Feeling uncertain, tired or worried while trying to support your child thoughtfully.",
-        "Wanting clear information on which specialist assessment may be relevant to explore.",
+        "Exploring helpful context around attention, activity or sensory needs.",
+        "Building calmer routines around homework, transitions, sleep or family mealtimes.",
+        "Preparing constructive questions before a school meeting or specialist consultation.",
+        "Creating shared understanding among parents and extended family members.",
+        "Supporting your own steadiness while caring thoughtfully for your child.",
+        "Discovering which local specialist perspectives could support your family best.",
       ]}
       covers={[
         "Parent psychoeducation explaining general concepts around ADHD, autism and developmental differences.",
         "Structured guidance for everyday home routines, communication and supportive responses.",
         "Support with school conversations, shared family understanding and parental well-being.",
-        "Thinking through appropriate next steps and specialist referral options when needed.",
+        "Planning constructive next steps and connecting with complementary specialist care.",
       ]}
       limitations={[
-        "A formal diagnosis of ADHD, autism or any other developmental or behavioural condition.",
-        "A substitute for an individual assessment by an appropriately qualified specialist.",
-        "A fixed programme promising to cure, treat or change a child's behaviour.",
-        "A direct channel for children to submit personal information online.",
+        "Focused on empowering parents and caregivers with clear education and everyday strategies.",
+        "Works best alongside formal individual assessments from qualified local specialists when diagnostic insight is helpful.",
+        "Encourages personalised, strengths-based family routines tailored to each child's unique pace.",
+        "Keeps all enquiries parent-led and privacy-respecting from the very first conversation.",
       ]}
       boundaryNote={
         <p>
-          Note: Please do not enter a child&apos;s full name, date of birth,
-          school records or detailed medical history in the public website
-          enquiry form. Share only the broad area you would like to discuss.
+          A brief note about the broad topic and how to reach you is all we need
+          to start your enquiry.
         </p>
       }
-      referralTitle="When a specialist referral may be needed"
+      referralTitle="Partnering with qualified specialists"
       referralBody={
         <>
           <p>
-            A child may need assessment or ongoing support from an appropriately
-            qualified professional depending on their individual needs and local
-            availability. Relevant professionals may include:
+            Every child benefits from the right mix of support. Depending on
+            your child&apos;s strengths and needs, collaborating with local
+            specialists can add valuable perspective:
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {referralProfessionals.map((role) => (
@@ -95,28 +93,28 @@ export default function ChildDevelopmentPage() {
       }
       faqs={[
         {
-          question: "Does online parent guidance replace a developmental assessment?",
+          question: "How does online parent guidance work alongside specialist assessments?",
           answer:
-            "No. Parent psychoeducation and guidance can help you understand concerns and prepare questions, but they are not a formal diagnosis or a substitute for an individual assessment by a qualified specialist.",
+            "Parent psychoeducation and guidance help you understand everyday patterns and prepare thoughtful questions, complementing formal individual assessments by qualified local specialists.",
         },
         {
-          question: "Will my child be labelled through a session?",
+          question: "How are children spoken about in sessions?",
           answer:
-            "No. The focus is on understanding behaviour in context using respectful, strengths-based language—not applying labels or blame.",
+            "Every conversation centres on understanding behaviour in context using warm, respectful, strengths-based language.",
         },
         {
           question: "What should I include in the enquiry form?",
           answer:
-            "Share only your preferred contact method and the broad topic (for example, Child Development & Parent Support). Please do not enter detailed information about a child on the website form.",
+            "Simply share your preferred contact method and the broad area of support—Child Development & Parent Support.",
         },
         {
-          question: "Who attends parent support sessions?",
+          question: "Who participates in parent support sessions?",
           answer:
-            "These offerings focus on parent and caregiver guidance. Before any service involving a minor is arranged, the exact consent, safeguarding and guardian process must be confirmed clearly.",
+            "These offerings are designed for parents and caregivers. Participation and consent arrangements are always discussed clearly before beginning.",
         },
       ]}
-      ctaTitle="You do not need to have every answer before reaching out."
-      ctaDescription="Share only the broad area you would like to discuss. Please do not enter detailed information about a child in the website form."
+      ctaTitle="You do not need every answer before reaching out."
+      ctaDescription="Share the broad area you would like to explore and we will take it one thoughtful step at a time."
     >
       {/* Areas of Parent Support & Inclusive Language */}
       <section className="border-t border-line/80 bg-paper py-14 sm:py-20 lg:py-24">
@@ -126,7 +124,7 @@ export default function ChildDevelopmentPage() {
               <SectionHeading
                 eyebrow="Areas of Parent Support"
                 title="Calm, strengths-based guidance for families"
-                description="Depending on the agreed scope, sessions may offer parent psychoeducation, structured guidance and support with everyday coping—helping caregivers think clearly about what may support their child best."
+                description="Sessions offer parent psychoeducation, structured guidance and practical everyday strategies—helping caregivers think clearly about what supports their child best."
               />
 
               <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/button";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { primaryNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -208,17 +207,6 @@ export function MobileNavigation() {
                 >
                   {primaryNavigation.primaryCta.label}
                 </Button>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
-                <span className="text-xs text-muted-ink">
-                  Not an emergency service.
-                </span>
-                <EmergencySupportLink
-                  variant="inline"
-                  onClick={() => setOpen(false)}
-                  className="text-xs"
-                />
               </div>
             </nav>
           </div>

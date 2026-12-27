@@ -3,7 +3,7 @@ import { Container } from "@/components/container";
 
 const trustPoints = [
   {
-    title: "A compassionate, non-judgmental approach",
+    title: "A warm, compassionate and accepting approach",
     description:
       "Every individual, couple and family brings their own context, values and lived experience.",
     Icon: HeartHandshake,

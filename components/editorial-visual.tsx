@@ -1,4 +1,3 @@
-import { ImagePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface EditorialVisualProps {
@@ -69,13 +68,11 @@ export function EditorialVisual({
             <circle cx="60" cy="20" r="3.5" fill="#9686B0" />
           </svg>
 
-          <div className="relative inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-[0.72rem] font-medium text-primary">
-            <ImagePlus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Photograph placeholder</span>
-          </div>
-
-          <p className="relative mt-3 max-w-[24ch] text-xs leading-relaxed text-muted-ink">
-            Reserved for a client-approved portrait of Dr Sumona Paul.
+          <p className="relative font-display text-[1.4rem] tracking-[-0.01em] text-ink">
+            Dr Sumona Paul
+          </p>
+          <p className="relative mt-1.5 text-xs uppercase tracking-[0.14em] text-primary">
+            Mindful Life
           </p>
         </div>
 
@@ -331,11 +328,10 @@ export function EditorialVisual({
           />
         </svg>
 
-        <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-lavender/30 pt-4 text-xs text-muted-ink">
-          <span className="font-medium tracking-[0.06em] uppercase text-primary">
+        <div className="relative mt-4 flex items-center justify-center border-t border-lavender/30 pt-4 text-xs">
+          <span className="font-medium uppercase tracking-[0.12em] text-primary">
             Calm · Respectful · Informed
           </span>
-          <span>Placeholder visual</span>
         </div>
       </div>
     </div>

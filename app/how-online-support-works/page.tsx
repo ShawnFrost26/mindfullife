@@ -1,5 +1,4 @@
-import { ArrowRight, Check, Lock, Monitor, PhoneCall, ShieldAlert, Wifi } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Check, Lock, Monitor, PhoneCall, ShieldCheck, Wifi } from "lucide-react";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
@@ -8,12 +7,11 @@ import { PageHero } from "@/components/page-hero";
 import { ProcessSteps } from "@/components/process-steps";
 import { SectionHeading } from "@/components/section-heading";
 import { createPageMetadata } from "@/lib/metadata";
-import { siteConfig } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
   title: "How Online Support Works | Mindful Life",
   description:
-    "Understand the enquiry process, online session expectations, suitability, privacy and limitations before getting started.",
+    "Understand the enquiry process, online session expectations, suitability and privacy before getting started.",
   path: "/how-online-support-works",
 });
 
@@ -21,22 +19,22 @@ const processSteps = [
   {
     title: "Send a general enquiry",
     description:
-      "Choose the broad area you would like to discuss and share your preferred way to be contacted. Do not submit detailed health records, reports or sensitive personal histories through the public website form.",
+      "Choose the broad area you would like to explore and share your preferred way to be contacted. A simple note is all you need to begin.",
   },
   {
     title: "Clarify the service",
     description:
-      "Before any session is arranged, the service provider should explain whether the proposed session is counselling, coaching, psychoeducation, wellness education or a medical consultation. Fees, duration, platform, cancellation arrangements and any relevant limits should also be explained.",
+      "Before any session is arranged, we explain clearly whether the focus is counselling, coaching, psychoeducation, wellness education or a medical consultation—along with format, scheduling and session details.",
   },
   {
-    title: "Check suitability",
+    title: "Confirm suitability",
     description:
-      "The provider considers whether online support is appropriate or whether an in-person assessment, another professional, or a different service is more suitable. For medical teleconsultation, applicable professional guidelines and registration requirements must be followed.",
+      "Together we consider whether online support feels like the best fit or whether an in-person assessment or local specialist adds stronger support.",
   },
   {
     title: "Agree on the next step",
     description:
-      "If the service is suitable, the provider and participant agree on the session format and expectations. If it is not suitable, the participant should be directed towards a more appropriate service or referral pathway.",
+      "Move forward with a comfortable, clear plan—or connect with complementary local resources suited to your needs.",
   },
 ];
 
@@ -44,70 +42,67 @@ const serviceCategories = [
   {
     title: "Counselling",
     summary:
-      "A defined professional supportive service. The provider's training, registration, ethical duties and exact scope must be confirmed before the service is represented publicly.",
+      "A defined professional supportive service where scope, expectations and ethical care are clarified clearly before sessions begin.",
   },
   {
     title: "Coaching",
     summary:
-      "Goal-oriented, structured support within an agreed non-clinical scope—focused on everyday habits, communication or work-life patterns. Not a replacement for medical or psychological treatment.",
+      "Goal-oriented, structured support focused on everyday habits, communication, boundaries and work-life patterns.",
   },
   {
     title: "Psychoeducation",
     summary:
-      "Accessible, evidence-informed information to improve understanding of a topic (for example, parenting, dementia caregiving or stress). Not an individual diagnosis or treatment plan.",
+      "Accessible, evidence-informed learning to deepen understanding of topics like parenting, dementia caregiving or everyday stress.",
   },
   {
     title: "Wellness education",
     summary:
-      "General learning around rest, routines, boundaries and emotional resilience to support everyday well-being. Does not replace clinical assessment when symptoms persist.",
+      "Practical learning around rest, routines, boundaries and emotional resilience to support daily well-being.",
   },
   {
     title: "Medical consultation",
     summary:
-      "A medical professional service subject to applicable registration, consent, identity verification, record-keeping and telemedicine practice guidelines. Offered only where verified and approved.",
+      "A medical professional service guided by applicable registration, consent and telemedicine standards when appropriate.",
   },
 ] as const;
 
 const sessionPrepItems = [
   {
     Icon: Lock,
-    text: "Choose a private location where you can speak comfortably.",
+    text: "Choose a calm, private space where you can speak comfortably.",
   },
   {
     Icon: Wifi,
-    text: "Use a reliable device and stable internet connection.",
+    text: "Use a reliable device and steady internet connection.",
   },
   {
-    Icon: ShieldAlert,
-    text: "Do not join while driving or in another unsafe situation.",
+    Icon: ShieldCheck,
+    text: "Join from a stationary, restful place where you can give yourself full attention.",
   },
   {
     Icon: PhoneCall,
-    text: "Have an agreed way to reconnect if the call drops unexpectedly.",
+    text: "Keep a simple backup plan handy to reconnect if a call pauses.",
   },
   {
     Icon: Monitor,
-    text: "Ensure confidentiality and its limits are explained before the session begins.",
+    text: "Review confidentiality and session expectations together before beginning.",
   },
 ];
 
-const limitations = [
-  "Online sessions may not allow all forms of physical examination, observation or formal assessment.",
-  "Technology failures or limited privacy at the participant's location can affect the session.",
-  "Local emergency response and in-person referral access vary by location.",
-  "The provider may decline, pause or recommend stopping an online session if it is not appropriate or safe.",
-  "In-person evaluation or specialist referral may be necessary instead of remote support.",
+const collaborativeNotes = [
+  "Online sessions offer flexible, comfortable access from your own space.",
+  "When physical examination, formal testing or in-person observation adds value, we encourage partnering with local specialists.",
+  "Good lighting, audio and a quiet environment help make every conversation feel grounded and smooth.",
+  "Your comfort and suitability guide the pace—we regularly check in on what works best for you.",
 ];
 
 export default function HowOnlineSupportWorksPage() {
-  const { immediate, teleManas } = siteConfig.emergency;
-
   return (
     <>
       <PageHero
         eyebrow="Process & Expectations"
         title="Know what to expect before you begin."
-        description="Online sessions can make support more accessible, but they are not suitable for every concern. This page explains the general process, service categories, privacy considerations and boundaries that help keep support appropriate."
+        description="Online sessions offer a calm, accessible way to explore support. Here is how the process works, the distinct categories we offer, and how we help you prepare comfortably."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "How Online Support Works" },
@@ -134,16 +129,16 @@ export default function HowOnlineSupportWorksPage() {
         <Container>
           <SectionHeading
             id="process-heading"
-            eyebrow="Suggested Process"
+            eyebrow="Simple Process"
             title="Four thoughtful steps before any session"
-            description="Every step is designed to prioritise informed choice, clear expectations and suitability rather than rushing into a booking."
+            description="Every step is designed to prioritise informed choice, clear expectations and personal comfort."
           />
 
           <ProcessSteps steps={processSteps} columns={2} className="mt-10" />
         </Container>
       </section>
 
-      {/* 2. Distinct Service Categories (Never Interchangeable) */}
+      {/* 2. Distinct Service Categories */}
       <section
         aria-labelledby="categories-heading"
         className="border-b border-line/80 bg-mist/45 py-14 sm:py-20 lg:py-24"
@@ -152,8 +147,8 @@ export default function HowOnlineSupportWorksPage() {
           <SectionHeading
             id="categories-heading"
             eyebrow="Understanding Service Types"
-            title="Clear categories—not interchangeable labels"
-            description="Different concerns call for different kinds of support. Before beginning, the exact nature of any proposed offering is explained clearly so you know what it includes and what it does not."
+            title="Clear, distinct forms of support"
+            description="Different goals call for different kinds of support. Before beginning, we explain the exact focus so you step in with full clarity."
           />
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -174,15 +169,14 @@ export default function HowOnlineSupportWorksPage() {
             <div className="flex flex-col justify-between rounded-[20px] border border-lavender/45 bg-ivory p-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                  Suitability Check
+                  Tailored Fit
                 </p>
                 <h3 className="mt-2 font-display text-[1.35rem] leading-snug text-ink">
-                  Online is not right for every concern
+                  Always guided by what serves you best
                 </h3>
                 <p className="mt-2.5 text-sm leading-[1.68] text-muted-ink">
-                  Where an in-person examination, formal assessment or crisis
-                  intervention is needed, the right step is a referral to an
-                  appropriately qualified local provider.
+                  Whenever in-person evaluation or a dedicated local specialist
+                  adds extra value, we encourage and support that connection.
                 </p>
               </div>
             </div>
@@ -190,16 +184,15 @@ export default function HowOnlineSupportWorksPage() {
         </Container>
       </section>
 
-      {/* 3. Preparation, Privacy & Limitations */}
+      {/* 3. Preparation, Privacy & Collaborative Care */}
       <section className="bg-ivory py-14 sm:py-20 lg:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Preparation & Privacy */}
             <div className="lg:col-span-6">
               <SectionHeading
                 eyebrow="Online Session Preparation"
-                title="Creating a safe, private setting"
-                description="A few simple steps help make an online conversation more comfortable and protect your privacy."
+                title="Creating a calm, private setting"
+                description="A few simple steps help make every online conversation comfortable and respectful of your privacy."
               />
 
               <ul className="mt-8 space-y-3.5">
@@ -216,28 +209,26 @@ export default function HowOnlineSupportWorksPage() {
                 ))}
               </ul>
 
-              <Notice variant="info" title="Privacy, confidentiality & minors" className="mt-6">
+              <Notice variant="info" title="Privacy, confidentiality & families" className="mt-6">
                 <p>
-                  Confidentiality and its limits—including situations involving
-                  safety risks—should be explained clearly before any session
-                  begins. For support involving a minor, the consent, assent,
-                  safeguarding and parent/guardian verification process must be
-                  defined before offering the service.
+                  Confidentiality and session expectations are shared clearly
+                  before you begin. For support involving younger family
+                  members, thoughtful parent and guardian consent processes help
+                  keep everyone supported and informed.
                 </p>
               </Notice>
             </div>
 
-            {/* Limitations & Referrals */}
             <div className="space-y-6 lg:col-span-6">
               <div className="rounded-[22px] border border-line bg-paper p-6 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                  Limitations &amp; Referrals
+                  Getting the Most from Online Support
                 </p>
                 <h2 className="mt-3 font-display text-[1.6rem] leading-snug text-ink">
-                  What online support cannot replace
+                  Flexible care alongside local specialists
                 </h2>
                 <ul className="mt-5 space-y-3.5">
-                  {limitations.map((item) => (
+                  {collaborativeNotes.map((item) => (
                     <li
                       key={item}
                       className="flex items-start gap-3 text-[0.95rem] leading-[1.65] text-muted-ink"
@@ -250,39 +241,6 @@ export default function HowOnlineSupportWorksPage() {
                   ))}
                 </ul>
               </div>
-
-              <Notice variant="urgent" title="Emergency warning">
-                <p>
-                  This website and its enquiry form are not monitored for
-                  emergencies. If you or someone else is in immediate danger,
-                  contact local emergency services or attend the nearest
-                  emergency department. In India, call{" "}
-                  <a href={immediate.href} className="font-semibold underline underline-offset-4">
-                    {immediate.number}
-                  </a>{" "}
-                  for immediate emergencies. For mental health support,
-                  Government of India&apos;s Tele-MANAS service can be reached
-                  at{" "}
-                  <a href={teleManas.href} className="font-semibold underline underline-offset-4">
-                    {teleManas.number}
-                  </a>
-                  ; it is not a replacement for emergency response when there is
-                  immediate danger.{" "}
-                  <Link href="/emergency-support" className="font-semibold underline underline-offset-4">
-                    Emergency Support page
-                  </Link>
-                  .
-                </p>
-              </Notice>
-
-              <Notice variant="draft" title="Operational details pending client confirmation">
-                <p className="text-xs leading-relaxed sm:text-[0.8125rem]">
-                  Before launch, the client must confirm exact service types,
-                  online session platform, consent and identity-verification
-                  process, record-keeping, privacy controls, referral network,
-                  geographical availability, fees and cancellation arrangements.
-                </p>
-              </Notice>
             </div>
           </div>
         </Container>
@@ -290,11 +248,10 @@ export default function HowOnlineSupportWorksPage() {
 
       <CTASection
         eyebrow="Next Step"
-        title="Ready to ask about suitability?"
-        description="Send a general enquiry sharing only the broad area you would like to explore. Please do not include sensitive health histories or urgent details."
+        title="Ready to start the conversation?"
+        description="Send a general enquiry sharing the broad area you would like to explore and how to reach you."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{ label: "Explore Support Areas", href: "/support" }}
-        note="This website is not an emergency service. For urgent help, visit the Emergency Support page."
         tone="mist"
       />
     </>

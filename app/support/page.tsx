@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -34,22 +33,22 @@ const serviceCategories = [
   {
     name: "Psychoeducation",
     description:
-      "General, accessible information to help you understand a topic and think through next steps. Not a diagnosis or treatment plan.",
+      "General, accessible learning to help you understand a topic clearly and think through thoughtful next steps.",
   },
   {
     name: "Coaching & structured guidance",
     description:
-      "Goal-oriented support within an agreed, non-clinical scope focused on everyday strategies, communication and habits.",
+      "Goal-oriented support focused on everyday strategies, communication habits and sustainable routines.",
   },
   {
     name: "Counselling",
     description:
-      "A defined supportive service whose exact scope, training basis and suitability are confirmed before sessions begin.",
+      "A defined supportive service where scope, focus and expectations are agreed collaboratively before beginning.",
   },
   {
     name: "Wellness education",
     description:
-      "Practical learning around rest, routines, boundaries and resilience—not a substitute for clinical care when symptoms are persistent or severe.",
+      "Practical learning around rest, routines, boundaries and emotional resilience for everyday well-being.",
   },
 ] as const;
 
@@ -89,7 +88,7 @@ export default function SupportOverviewPage() {
               <SectionHeading
                 id="philosophy-heading"
                 eyebrow="Our Philosophy"
-                title="Support without labels or judgement."
+                title="Support with warmth and understanding."
                 as="h2"
               />
             </div>
@@ -162,8 +161,8 @@ export default function SupportOverviewPage() {
               <SectionHeading
                 id="how-to-choose-heading"
                 eyebrow="How to Choose"
-                title="You do not need to have the exact answer first."
-                description="You do not need to identify a diagnosis or know precisely what type of session you need before making a general enquiry. Share the broad area you would like to discuss. Suitability, scope and possible referrals can be considered before any session is arranged."
+                title="Start wherever feels most comfortable."
+                description="Simply share the broad area you would like to explore when making a general enquiry. Together we can clarify the right focus, scope and any complementary local resources before beginning."
               />
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -193,21 +192,16 @@ export default function SupportOverviewPage() {
           </div>
 
           <Notice
-            variant="boundary"
-            title="Service boundary note"
+            variant="info"
+            title="Choosing the right kind of support"
             className="mt-10"
           >
             <p>
-              The term &ldquo;support&rdquo; on this website may include
-              counselling, coaching, psychoeducation or wellness education
-              depending on the service. These are not interchangeable. The exact
-              nature of a session should be explained before it begins. Website
-              information is not a diagnosis or individual treatment plan.{" "}
-              <EmergencySupportLink
-                variant="inline"
-                label="Emergency Support"
-                className="ml-1"
-              />
+              Each offering on Mindful Life—counselling, coaching,
+              psychoeducation or wellness education—has its own distinct focus.
+              Before any session begins, we confirm the exact format so your
+              experience feels clear, collaborative and well-matched to your
+              goals.
             </p>
           </Notice>
         </Container>
@@ -216,10 +210,9 @@ export default function SupportOverviewPage() {
       <CTASection
         eyebrow="General Enquiry"
         title="Ready to ask a simple question?"
-        description="Send a general enquiry sharing only the broad area you would like to know more about. Please do not share detailed medical history or urgent details."
+        description="Send a general enquiry sharing the area of support you would like to explore and how to reach you."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{ label: "How Online Support Works", href: "/how-online-support-works" }}
-        note="This website is not an emergency service. If you or someone else is in immediate danger, call 112 in India or visit the Emergency Support page."
         tone="ivory"
       />
     </>

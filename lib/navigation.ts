@@ -71,9 +71,9 @@ export const footerNavigation = {
     ...supportAreaLinks.map(({ label, href }) => ({ label, href })),
   ] satisfies NavItem[],
   legal: [
-    { label: "Privacy Notice (Draft)", href: "/privacy" },
-    { label: "Website Terms (Draft)", href: "/terms" },
-    { label: "Disclaimer (Draft)", href: "/disclaimer" },
+    { label: "Privacy Notice", href: "/privacy" },
+    { label: "Website Terms", href: "/terms" },
+    { label: "Disclaimer", href: "/disclaimer" },
     { label: "Emergency Support", href: "/emergency-support" },
   ] satisfies NavItem[],
 } as const;

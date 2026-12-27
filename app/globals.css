@@ -18,8 +18,8 @@
   --muted-ink: #5b516d;    /* Deep muted plum for crisp secondary copy (7.0:1 on Ivory, 6.3:1 on Mist — WCAG AAA) */
   --line: #e0d9ea;         /* Soft lavender-grey borders & dividers */
 
-  /* Persistent mobile header height (utility strip + main bar + borders) */
-  --header-offset: 106px;
+  /* Persistent mobile header height (single-row bar + border) */
+  --header-offset: 69px;
 }
 
 @theme inline {

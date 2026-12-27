@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { footerNavigation } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 export function SiteFooter() {
-  const { doctor, contact, emergency } = siteConfig;
+  const { doctor, contact } = siteConfig;
   const hasPublishedContact =
     Boolean(contact.publicEmail) ||
     Boolean(contact.publicPhone) ||
@@ -15,7 +14,7 @@ export function SiteFooter() {
     <footer className="border-t border-ink/10 bg-ink text-mist">
       <Container className="py-14 sm:py-18 lg:py-20">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand & supplied credentials summary */}
+          {/* Brand & qualifications summary */}
           <div className="lg:col-span-4">
             <Link
               href="/"
@@ -34,15 +33,11 @@ export function SiteFooter() {
             </p>
 
             <div className="mt-6 rounded-[14px] border border-paper/12 bg-paper/[0.04] p-4">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-mist/70">
-                Credentials (pending verification)
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-mist/75">
+                Qualifications
               </p>
               <p className="mt-1.5 text-xs leading-[1.65] text-mist/90">
                 {doctor.summary}
-              </p>
-              <p className="mt-2 text-[0.72rem] leading-relaxed text-mist/65">
-                Exact certificate wording and any applicable registration details
-                will be confirmed before launch.
               </p>
             </div>
           </div>
@@ -85,7 +80,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Contact & Urgent Help */}
+          {/* Contact */}
           <div className="lg:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-paper">
               Contact
@@ -118,29 +113,21 @@ export function SiteFooter() {
                 ) : null}
               </ul>
             ) : (
-              <p className="mt-4 text-sm leading-[1.65] text-mist/80">
-                Public contact details, availability and enquiry policy are pending
-                client confirmation. Please use the preview{" "}
+              <p className="mt-4 text-sm leading-[1.65] text-mist/85">
+                Reach out with a question about any support area using our{" "}
                 <Link
                   href="/contact"
                   className="text-paper underline decoration-lavender underline-offset-4 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
                 >
                   enquiry page
-                </Link>{" "}
-                during draft review.
+                </Link>
+                .
               </p>
             )}
-
-            <div className="mt-6 rounded-[14px] border border-mauve/40 bg-paper/[0.04] p-4">
-              <EmergencySupportLink variant="footer" />
-              <p className="mt-2 text-xs leading-[1.6] text-mist/80">
-                {emergency.footerWarning}
-              </p>
-            </div>
           </div>
         </div>
 
-        {/* Bottom legal & disclaimer strip */}
+        {/* Bottom legal & educational strip */}
         <div className="mt-12 border-t border-paper/12 pt-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-mist/80">
@@ -157,8 +144,7 @@ export function SiteFooter() {
             </ul>
 
             <p className="text-xs text-mist/70">
-              © {new Date().getFullYear()} {siteConfig.fullName}. Draft build for
-              client review.
+              © {new Date().getFullYear()} {siteConfig.fullName}. All rights reserved.
             </p>
           </div>
 

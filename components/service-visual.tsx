@@ -17,7 +17,7 @@ interface ServiceVisualProps {
  */
 export function ServiceVisual({
   slug,
-  caption = "Editorial placeholder visual — client-approved photography to be added.",
+  caption,
   className,
 }: ServiceVisualProps) {
   return (
@@ -43,9 +43,11 @@ export function ServiceVisual({
           ].includes(slug) && <IndividualWellnessArtwork />}
         </div>
 
-        <figcaption className="relative mt-3.5 text-center text-xs text-muted-ink">
-          {caption}
-        </figcaption>
+        {caption ? (
+          <figcaption className="relative mt-3.5 text-center text-xs text-muted-ink">
+            {caption}
+          </figcaption>
+        ) : null}
       </div>
     </figure>
   );

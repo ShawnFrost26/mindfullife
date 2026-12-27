@@ -13,7 +13,7 @@ interface QualificationListProps {
  * Never converts a diploma into a protected/regulated professional designation.
  */
 export function QualificationList({
-  showNote = true,
+  showNote = false,
   compact = false,
   className,
 }: QualificationListProps) {

@@ -1,5 +1,4 @@
 import { Container } from "@/components/container";
-import { Notice } from "@/components/notice";
 import { SectionHeading } from "@/components/section-heading";
 import { ServicePageLayout } from "@/components/service-page-layout";
 import { createPageMetadata } from "@/lib/metadata";
@@ -12,12 +11,12 @@ export const metadata = createPageMetadata({
 });
 
 const exploreAreas = [
-  "Ongoing workload pressure and competing responsibilities.",
-  "Difficulty disconnecting from work.",
-  "Emotional exhaustion and reduced recovery time.",
-  "Work-life integration and boundaries.",
-  "Communication and support-seeking at work.",
-  "Personal routines that support rest and resilience.",
+  "Managing ongoing workload pressure and competing priorities.",
+  "Transition habits that make disconnecting easier.",
+  "Restoring energy and protecting recovery time.",
+  "Work-life integration and sustainable boundaries.",
+  "Clear communication and support-seeking at work.",
+  "Personal routines that nurture calm and resilience.",
 ];
 
 export default function WorkplaceWellbeingPage() {
@@ -27,60 +26,59 @@ export default function WorkplaceWellbeingPage() {
       breadcrumbLabel="Professional Stress & Burnout"
       categoryLabel="Workplace Stress & Resilience Support"
       heroTitle="Work matters. So does the life and energy you bring beyond it."
-      heroDescription="Work pressure can affect rest, relationships, mood and everyday well-being. Explore supportive sessions and educational approaches for responding to stress, recognising strain and building healthier patterns."
-      visualCaption="Placeholder visual — approved natural-light photography to be added."
+      heroDescription="Explore practical, respectful sessions and educational approaches for responding to work pressure, protecting recovery time and building healthier patterns across work and life."
       situations={[
-        "Carrying work thoughts into evenings, weekends or rest time.",
-        "Feeling steadily drained despite trying to push through busy deadlines.",
-        "Struggling to set sustainable boundaries across teams, time zones or family roles.",
-        "Navigating leadership responsibility, change or competing priorities.",
-        "Wanting realistic transition rituals and recovery habits that fit real schedules.",
-        "Exploring private, respectful support outside your workplace.",
+        "Wanting clearer boundaries so evenings and weekends feel genuinely restorative.",
+        "Looking for steady energy and sustainable pacing across busy seasons.",
+        "Balancing leadership responsibilities, teams, time zones or family life.",
+        "Navigating career transitions, new roles or shifting priorities.",
+        "Building realistic transition rituals that fit everyday schedules.",
+        "Seeking private, thoughtful support alongside your professional life.",
       ]}
       covers={[
-        "Reflecting on workplace stressors and competing demands in a private, respectful context.",
+        "Reflecting on workplace stressors and competing demands in a private, supportive space.",
         "Practical coping strategies, boundary-setting and sustainable recovery habits.",
         "Communication approaches for workload conversations and support-seeking.",
-        "Educational well-being guidance as programmes and workshops become available.",
+        "Educational well-being guidance as programmes and workshops grow.",
       ]}
       limitations={[
-        "A clinical diagnosis of burnout or mental health conditions from a web page, questionnaire or enquiry form.",
-        "A replacement for medical or mental health assessment when distress is persistent or severe.",
-        "Occupational health clearance, employment documentation or workplace legal advice.",
-        "Emergency or crisis care.",
+        "Focused on practical stress-management skills, healthy boundaries and sustainable recovery habits.",
+        "Designed to respect your workplace privacy and personal goals.",
+        "Works alongside individual medical or mental health assessment whenever deeper clinical support adds value.",
+        "Adaptable to individual professionals and evolving group well-being programmes.",
       ]}
       referralBody={
         <p>
-          When distress is persistent, severe, affects day-to-day functioning or
-          includes physical or mental health symptoms, an individual medical or
-          mental health assessment may be appropriate. A workplace well-being
-          session does not replace clinical care.
+          Whenever ongoing strain significantly affects day-to-day functioning
+          or overall health, partnering with a qualified local medical or mental
+          health professional provides comprehensive clinical support alongside
+          workplace well-being practices.
         </p>
       }
       faqs={[
         {
-          question: "Can I seek support privately without involving my employer?",
+          question: "Can I seek support privately?",
           answer:
-            "Yes. General enquiries are intended for individuals seeking support privately. Please do not include your employer's name or sensitive workplace details in the website enquiry form.",
+            "Yes. Enquiries are designed for individuals seeking private, respectful support. Sharing only your contact preference and broad area of interest is all you need.",
         },
         {
-          question: "Does this website diagnose burnout?",
+          question: "How do sessions approach burnout prevention?",
           answer:
-            "No. Burnout cannot be diagnosed from an article, questionnaire or enquiry form. If symptoms feel persistent or affect daily functioning, a medical or mental health assessment may be appropriate.",
+            "Conversations look thoughtfully at workload pressures, recovery routines, communication and sustainable boundaries tailored to your everyday work context.",
         },
         {
-          question: "Are group or organisational well-being programmes available now?",
+          question: "Are group or organisational well-being programmes available?",
           answer:
-            "Educational articles, webinars and group wellness programmes are planned as offerings develop. You may send a general enquiry to ask about current availability.",
+            "Educational workshops and group wellness programmes are planned as offerings develop. Feel free to send a general enquiry to stay informed.",
         },
         {
           question: "What kind of support will a session be?",
           answer:
-            "Depending on your goals and agreed scope, support may be structured coaching, psychoeducation, wellness education or counselling. This is clarified before sessions begin.",
+            "Depending on your goals and agreed scope, support may be structured coaching, psychoeducation, wellness education or counselling—clarified warmly before beginning.",
         },
       ]}
       ctaTitle="Take a considered next step towards healthier work patterns."
-      ctaDescription="Send a general enquiry to explore whether workplace stress and resilience support may be suitable. Do not include employer names or sensitive health details."
+      ctaDescription="Send a general enquiry to explore how workplace stress and resilience support can help you."
     >
       {/* Common Areas & Understanding Burnout */}
       <section className="border-t border-line/80 bg-paper py-14 sm:py-20 lg:py-24">
@@ -90,7 +88,7 @@ export default function WorkplaceWellbeingPage() {
               <SectionHeading
                 eyebrow="Common Areas to Explore"
                 title="Practical patterns for recovery and resilience"
-                description="Depending on the agreed service, sessions may include reflection on stressors, practical coping strategies, boundary-setting, recovery habits, communication and realistic next steps—always respecting your workplace context and privacy."
+                description="Sessions include reflection on everyday demands, practical coping strategies, boundary-setting, recovery habits and communication—always respecting your workplace context and privacy."
               />
 
               <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
@@ -115,24 +113,16 @@ export default function WorkplaceWellbeingPage() {
                   Understanding Burnout
                 </p>
                 <h2 className="mt-3 font-display text-[1.5rem] leading-snug text-ink">
-                  Using the concept carefully
+                  Supporting sustainable energy
                 </h2>
                 <p className="mt-3.5 text-[0.95rem] leading-[1.7] text-muted-ink">
-                  Burnout is a work-related phenomenon described in the World
-                  Health Organization&apos;s ICD-11 as resulting from chronic
-                  workplace stress that has not been successfully managed. It
-                  should be understood thoughtfully and never used to
-                  self-diagnose from a questionnaire, article or enquiry form.
+                  Chronic, unmanaged workplace stress can gradually affect rest,
+                  focus and personal well-being. Understanding how work demands
+                  and recovery interact empowers you to take practical,
+                  sustainable steps—and seek clinical support whenever it adds
+                  value.
                 </p>
               </div>
-
-              <Notice variant="draft" title="Editorial review note">
-                <p className="text-xs leading-relaxed">
-                  Clinical reviewer: please confirm the exact WHO ICD-11 burnout
-                  wording and current reference before public launch
-                  (per <code className="rounded bg-paper px-1 py-0.5">docs/11-page-workplace-wellbeing.md</code>).
-                </p>
-              </Notice>
             </div>
           </div>
         </Container>

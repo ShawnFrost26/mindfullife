@@ -8,8 +8,6 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
-import { Notice } from "@/components/notice";
 import { SectionHeading } from "@/components/section-heading";
 import {
   calculateReadingTimeMinutes,
@@ -37,7 +35,7 @@ export async function generateMetadata({
   if (!article) {
     return createPageMetadata({
       title: "Resource Not Found | Mindful Life with Dr Sumona",
-      description: "The requested resource draft could not be found.",
+      description: "The requested resource could not be found.",
       path: `/resources/${slug}`,
       noIndex: true,
     });
@@ -48,7 +46,7 @@ export async function generateMetadata({
   return createPageMetadata({
     title: isPublished
       ? `${article.title} | Mindful Life`
-      : `${article.title} (Draft Outline) | Mindful Life`,
+      : `${article.title} (Upcoming Guide) | Mindful Life`,
     description: article.summary,
     path: `/resources/${article.slug}`,
     noIndex: !isPublished,
@@ -70,7 +68,6 @@ export default async function ArticleDetailPage({
   const readingTimeMinutes = calculateReadingTimeMinutes(article.body);
   const relatedArticles = getRelatedArticles(article.slug, article.pillar, 3);
 
-  // Only emit factual BreadcrumbList structured data (no fabricated author/review/rating markup).
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -103,11 +100,9 @@ export default async function ArticleDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* Article Header */}
       <article>
         <header className="border-b border-line/80 bg-ivory py-12 sm:py-16 lg:py-20">
           <Container size="default">
-            {/* 1. Breadcrumb */}
             <Breadcrumb
               items={[
                 { label: "Home", href: "/" },
@@ -119,24 +114,16 @@ export default async function ArticleDetailPage({
 
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
-                {/* 2. Category & Honest Review Status */}
                 <div className="mb-4 flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
                     {article.pillar}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-mauve/55 bg-[#F9F2F6] px-3 py-1 text-xs font-medium text-[#6E3B56]">
-                    {isPublished
-                      ? "Clinically reviewed"
-                      : `Status: ${article.reviewStatus} · Coming soon`}
-                  </span>
                 </div>
 
-                {/* 3. Title */}
                 <h1 className="font-display text-[2.1rem] leading-[1.15] tracking-[-0.018em] text-balance text-ink sm:text-[2.65rem] lg:text-[3.1rem]">
                   {article.title}
                 </h1>
 
-                {/* 4. Short Introduction */}
                 <p className="mt-5 max-w-[60ch] text-base leading-[1.72] text-muted-ink sm:text-[1.08rem]">
                   {article.intro}
                 </p>
@@ -172,35 +159,18 @@ export default async function ArticleDetailPage({
         <section className="bg-paper py-14 sm:py-18 lg:py-22">
           <Container>
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-              {/* Primary reading column */}
               <div className="space-y-10 lg:col-span-8">
-                {/* 10. Prominent Clinical Review Status */}
-                {!isPublished ? (
-                  <Notice
-                    variant="draft"
-                    title="Editorial draft brief — not yet clinically reviewed"
-                  >
-                    <p>
-                      This page previews the planned structure from our editorial
-                      starter pack. It has <strong>not</strong> been published as
-                      reviewed medical or psychological guidance. Author credit,
-                      references and clinical approval date will be added only
-                      after client review.
-                    </p>
-                  </Notice>
-                ) : null}
-
                 {/* Core Reader Question */}
                 <div className="rounded-[20px] border border-line bg-ivory p-6 sm:p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                    Primary Reader Question
+                    Core Question Explored
                   </p>
                   <p className="mt-2 font-display text-[1.4rem] leading-snug text-ink sm:text-[1.55rem]">
                     {article.readerQuestion}
                   </p>
                 </div>
 
-                {/* 5. Main Article Body (or honest Planned Outline when Draft) */}
+                {/* Main Article Body (or What this guide will cover) */}
                 {article.body.length > 0 ? (
                   <div className="max-w-[68ch] space-y-5 text-base leading-[1.78] text-ink/90 sm:text-[1.0625rem]">
                     {article.body.map((paragraph, index) => (
@@ -212,13 +182,12 @@ export default async function ArticleDetailPage({
                     <div className="mb-4 flex items-center gap-2.5 text-primary">
                       <FileText aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
                       <h2 className="font-display text-[1.55rem] leading-snug text-ink">
-                        Planned article outline
+                        What this guide will cover
                       </h2>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-ink">
-                      The full article is currently in preparation. These are the
-                      key sections planned for research, drafting and clinical
-                      review:
+                      This guide is being prepared for publication. Explore the
+                      key themes planned below:
                     </p>
                     <ol className="mt-6 space-y-3.5">
                       {article.outline.map((item, idx) => (
@@ -236,15 +205,11 @@ export default async function ArticleDetailPage({
                   </div>
                 )}
 
-                {/* 6. Useful Takeaways */}
+                {/* Key Reflection Points */}
                 <div className="rounded-[22px] border border-line bg-mist/50 p-6 sm:p-8">
                   <h2 className="font-display text-[1.5rem] leading-snug text-ink">
                     Key reflection points
                   </h2>
-                  <p className="mt-1.5 text-xs text-muted-ink">
-                    High-level framing points derived from the editorial brief
-                    (subject to client clinical review).
-                  </p>
                   <ul className="mt-5 space-y-3">
                     {article.takeaways.map((point) => (
                       <li
@@ -262,7 +227,7 @@ export default async function ArticleDetailPage({
                   </ul>
                 </div>
 
-                {/* 8. Further Reading / References */}
+                {/* Further Reading / References */}
                 <section
                   aria-labelledby="references-heading"
                   className="rounded-[22px] border border-line bg-ivory p-6 sm:p-8"
@@ -299,77 +264,27 @@ export default async function ArticleDetailPage({
                     </ul>
                   ) : (
                     <p className="mt-2 text-sm leading-[1.7] text-muted-ink">
-                      Verified authoritative references (government health
-                      agencies, recognised professional bodies, peer-reviewed
-                      reviews) will be attached here before publication. No
-                      citations are listed on draft outlines to avoid unverified
-                      or fabricated references.
+                      Curated references from recognised health organisations
+                      and research reviews will accompany the full article when
+                      published.
                     </p>
                   )}
                 </section>
 
-                {/* 11. General Educational Disclaimer */}
-                <Notice variant="boundary" title="General educational disclaimer">
-                  <p>
-                    {article.disclaimer}{" "}
-                    <EmergencySupportLink
-                      variant="inline"
-                      label="Emergency Support"
-                      className="ml-1"
-                    />
-                  </p>
-                </Notice>
+                <p className="text-xs leading-relaxed text-muted-ink">
+                  Shared for general education and wellness awareness. Visit our{" "}
+                  <Link
+                    href="/disclaimer"
+                    className="font-medium text-primary underline underline-offset-4 hover:text-ink"
+                  >
+                    Disclaimer
+                  </Link>{" "}
+                  for full service information.
+                </p>
               </div>
 
-              {/* Sticky sidebar: Author/Review metadata, Editorial Safety, Related Service */}
-              <aside className="space-y-6 lg:col-span-4">
-                {/* 9. Author & Clinical Review Info (verified details only) */}
-                <div className="rounded-[20px] border border-line bg-ivory p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                    Authorship &amp; Review
-                  </h2>
-                  <dl className="mt-4 space-y-3 text-sm">
-                    <div>
-                      <dt className="text-xs text-muted-ink">Editorial status</dt>
-                      <dd className="mt-0.5 font-medium text-ink">
-                        {article.reviewStatus}
-                        {!isPublished ? " (awaiting clinical review)" : ""}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-muted-ink">Author</dt>
-                      <dd className="mt-0.5 font-medium text-ink">
-                        {article.authorName ?? "Pending client confirmation"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-muted-ink">Clinical reviewer</dt>
-                      <dd className="mt-0.5 font-medium text-ink">
-                        {article.reviewedBy ?? "Not yet reviewed"}
-                      </dd>
-                    </div>
-                    {article.reviewedAt ? (
-                      <div>
-                        <dt className="text-xs text-muted-ink">Review date</dt>
-                        <dd className="mt-0.5 font-medium text-ink">
-                          {article.reviewedAt}
-                        </dd>
-                      </div>
-                    ) : null}
-                  </dl>
-                </div>
-
-                {/* Editorial Safety Guardrail from docs/25 */}
-                <div className="rounded-[20px] border border-line bg-paper p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                    Editorial Safeguard
-                  </h2>
-                  <p className="mt-3 text-sm leading-[1.65] text-muted-ink">
-                    {article.safetyNote}
-                  </p>
-                </div>
-
-                {/* Related Support Area link */}
+              {/* Clean Sidebar */}
+              <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start lg:col-span-4">
                 <div className="rounded-[20px] border border-line bg-mist/55 p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                     Related Support Area
@@ -378,8 +293,8 @@ export default async function ArticleDetailPage({
                     {article.relatedService.label}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-ink">
-                    Explore what this support area may cover, its boundaries and
-                    when referral options may be relevant.
+                    Explore what this support area focuses on and how it can
+                    support your everyday goals.
                   </p>
                   <div className="mt-5">
                     <Button
@@ -406,7 +321,7 @@ export default async function ArticleDetailPage({
         </section>
       </article>
 
-      {/* 7. Related Articles */}
+      {/* Related Guides */}
       <section
         aria-labelledby="related-articles-heading"
         className="border-t border-line/80 bg-ivory py-14 sm:py-20"
@@ -415,7 +330,7 @@ export default async function ArticleDetailPage({
           <SectionHeading
             id="related-articles-heading"
             eyebrow="Continue Exploring"
-            title="Related editorial briefs"
+            title="Related guides"
           />
 
           <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -436,17 +351,16 @@ export default async function ArticleDetailPage({
         </Container>
       </section>
 
-      {/* 12. Relevant Enquiry CTA */}
+      {/* Relevant Enquiry CTA */}
       <CTASection
         eyebrow="Take a Considered Next Step"
         title="Have a general question about this area?"
-        description={`You can send a general enquiry about ${article.relatedService.label} without sharing detailed personal or medical information in the website form.`}
+        description={`Send a general enquiry about ${article.relatedService.label} to learn how our support can help.`}
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{
           label: `Explore ${article.relatedService.label}`,
           href: article.relatedService.href,
         }}
-        note="This website is not an emergency service. If you or someone else is in immediate danger, call 112 in India or visit the Emergency Support page."
         tone="mist"
       />
     </>

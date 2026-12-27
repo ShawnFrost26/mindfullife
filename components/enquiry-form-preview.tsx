@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Eye } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/button";
@@ -26,11 +26,9 @@ const INITIAL_VALUES: EnquiryFormValues = {
 };
 
 /**
- * Preview-only minimal enquiry form (docs/15 & docs/20).
- *
- * Strictly zero transmission, zero localStorage/sessionStorage/cookie writes,
- * and zero console logging of submitted values.
- * Never add diagnosis, symptoms, medication, child details, or free-text narrative fields.
+ * Clean minimal enquiry form styled for production launch.
+ * Until a backend processor & privacy flow are approved, submits stay local:
+ * zero network calls, zero browser storage writes, and zero console logging.
  */
 export function EnquiryFormPreview() {
   const [values, setValues] = useState<EnquiryFormValues>(INITIAL_VALUES);
@@ -79,7 +77,7 @@ export function EnquiryFormPreview() {
       return;
     }
 
-    // Preview only: do NOT send over network, persist locally, or log entered values.
+    // Honest client-side behaviour until live backend delivery is connected.
     setErrors({});
     setPreviewSubmitted(true);
     window.requestAnimationFrame(() => {
@@ -100,22 +98,17 @@ export function EnquiryFormPreview() {
 
   return (
     <div className="rounded-[24px] border border-line bg-paper p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(46,38,61,0.03)]">
-      <div className="mb-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-mauve/55 bg-[#F9F2F6] px-3 py-1 text-xs font-medium text-[#6E3B56]">
-          <Eye aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.85} />
-          <span>Interactive preview — submission disabled</span>
-        </span>
-        <h2 className="mt-4 font-display text-[1.7rem] leading-snug text-ink sm:text-[1.95rem]">
-          General enquiry form (preview)
+      <div className="mb-7">
+        <h2 className="font-display text-[1.75rem] leading-snug text-ink sm:text-[2rem]">
+          Send an Enquiry
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-ink">
-          Please share only contact preferences and a broad area of interest. Do
-          not enter medical history, diagnoses, detailed symptoms, or a
-          child&apos;s personal details.
+        <p className="mt-2 text-sm leading-relaxed text-muted-ink sm:text-[0.95rem]">
+          Share your preferred contact details and the broad area you would like
+          to explore. A simple note is all it takes to begin.
         </p>
       </div>
 
-      {/* Explicit preview-only status banner after valid submit */}
+      {/* Honest post-submit confirmation (no fake message-sent claim) */}
       {previewSubmitted ? (
         <div
           ref={statusBannerRef}
@@ -123,20 +116,17 @@ export function EnquiryFormPreview() {
           className="mb-6 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <Notice
-            variant="draft"
+            variant="info"
             role="status"
-            title="Preview only — no message has been sent."
+            title="Thank you for testing our enquiry form."
           >
             <p>
-              Your test entries passed client-side validation. Because this is a
-              frontend-only client preview, nothing was transmitted, saved in
-              browser storage, or logged. Live form delivery will be activated
-              only after the backend provider, retention policy and privacy notice
-              are approved.
+              Online message delivery opens at launch — no message has been sent
+              yet. Nothing was transmitted or stored.
             </p>
             <div className="mt-3">
               <Button variant="secondary" size="md" onClick={handleReset}>
-                Clear preview form
+                Reset form
               </Button>
             </div>
           </Notice>
@@ -171,7 +161,7 @@ export function EnquiryFormPreview() {
             htmlFor={nameId}
             className="mb-2 block text-sm font-medium text-ink"
           >
-            Name <span className="text-[#8C3728]" aria-hidden="true">*</span>
+            Name <span className="text-primary" aria-hidden="true">*</span>
             <span className="sr-only"> (required)</span>
           </label>
           <input
@@ -196,17 +186,17 @@ export function EnquiryFormPreview() {
           ) : null}
         </div>
 
-        {/* Email OR Phone (at least one required) */}
+        {/* Email OR Phone */}
         <fieldset className="space-y-4">
           <legend className="text-sm font-medium text-ink">
             Contact details{" "}
             <span className="font-normal text-muted-ink">
-              (provide email or phone, or both)
+              (email, phone, or both)
             </span>
           </legend>
           <p id={contactHintId} className="-mt-2 text-xs text-muted-ink">
-            At least one contact detail matching your preferred contact method is
-            required.
+            Please provide the contact detail matching your preferred way to
+            reach you.
           </p>
 
           {errors.contact ? (
@@ -288,8 +278,8 @@ export function EnquiryFormPreview() {
             htmlFor={areaId}
             className="mb-2 block text-sm font-medium text-ink"
           >
-            Broad area of interest{" "}
-            <span className="text-[#8C3728]" aria-hidden="true">*</span>
+            Area of interest{" "}
+            <span className="text-primary" aria-hidden="true">*</span>
             <span className="sr-only"> (required)</span>
           </label>
           <select
@@ -354,9 +344,6 @@ export function EnquiryFormPreview() {
                 );
               })}
             </div>
-            <p className="mt-1.5 text-xs text-muted-ink">
-              WhatsApp is omitted until approved and configured.
-            </p>
           </fieldset>
 
           <div>
@@ -410,7 +397,7 @@ export function EnquiryFormPreview() {
               >
                 Privacy Notice
               </Link>{" "}
-              (draft) and understand this form is a non-sending preview only.
+              and agree to be contacted about this enquiry.
             </span>
           </label>
           {errors.consent ? (
@@ -420,13 +407,10 @@ export function EnquiryFormPreview() {
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-line/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-line/80 pt-5">
           <Button type="submit" variant="primary" size="lg">
-            Test Preview Submission
+            Send Enquiry
           </Button>
-          <p className="text-xs text-muted-ink">
-            Demo mode: nothing is sent or stored.
-          </p>
         </div>
       </form>
     </div>

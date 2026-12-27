@@ -116,8 +116,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
             <strong className="font-semibold text-ink">
               {filteredArticles.length}
             </strong>{" "}
-            of {articles.length} editorial draft{" "}
-            {articles.length === 1 ? "brief" : "briefs"}
+            of {articles.length} {articles.length === 1 ? "guide" : "guides"}
             {selectedPillar !== "All" ? ` in ${selectedPillar}` : ""}
           </p>
         </div>

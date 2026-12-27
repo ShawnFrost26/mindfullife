@@ -85,5 +85,5 @@ export const siteConfig = {
   },
 
   disclaimerShort:
-    "Website content is for general educational and informational purposes only and is not a diagnosis, individual medical advice, psychological assessment, or treatment plan.",
+    "Shared for general education and wellness awareness. Visit our Disclaimer for full service information.",
 } as const;

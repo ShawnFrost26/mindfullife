@@ -1,6 +1,5 @@
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -21,8 +20,8 @@ export default function NotFound() {
           We couldn&apos;t find that page.
         </h1>
         <p className="mx-auto mt-4 max-w-[52ch] text-base leading-[1.7] text-muted-ink">
-          The link may have moved or is still being prepared. You can return to
-          the home page or explore the available support areas below.
+          Let&apos;s help you get back to a helpful place. You can return to the
+          home page or explore our support areas below.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <Button href="/" variant="primary">
@@ -31,9 +30,6 @@ export default function NotFound() {
           <Button href="/support" variant="secondary">
             Explore Support Areas
           </Button>
-        </div>
-        <div className="mt-8">
-          <EmergencySupportLink variant="inline" />
         </div>
       </Container>
     </section>

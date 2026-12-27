@@ -87,7 +87,7 @@ export function validateEnquiryForm(values: EnquiryFormValues): EnquiryFormError
 
   if (!values.consent) {
     errors.consent =
-      "Please confirm that you have read the Privacy Notice draft to test this preview form.";
+      "Please confirm that you have read the Privacy Notice to continue.";
   }
 
   return errors;

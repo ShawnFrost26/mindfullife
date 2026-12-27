@@ -4,7 +4,6 @@ import { ArticleCover } from "@/components/article-cover";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
-import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { ResourceBrowser, type ResourceListItem } from "@/components/resource-browser";
 import { SectionHeading } from "@/components/section-heading";
@@ -43,7 +42,7 @@ export default function ResourcesPage() {
       <PageHero
         eyebrow="Resources & Education"
         title="Small insights can open up new ways of thinking."
-        description="Explore accessible editorial guides covering relationships, positive parenting, child development, caregiving, workplace well-being and everyday resilience. Every resource is developed for general education—not individual diagnosis or treatment."
+        description="Explore accessible guides covering relationships, positive parenting, child development, caregiving, workplace well-being and everyday resilience—created for reflection and informed next steps."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Resources" },
@@ -51,22 +50,16 @@ export default function ResourcesPage() {
         surface="ivory"
       />
 
-      {/* Editorial Transparency Notice */}
-      <section className="border-b border-line/80 bg-paper py-8 sm:py-10">
+      {/* Single calm one-line note */}
+      <div className="border-b border-line/80 bg-paper py-4">
         <Container>
-          <Notice variant="draft" title="Editorial preview — awaiting clinical review">
-            <p>
-              The ten topics listed below are <strong>draft editorial briefs</strong>{" "}
-              prepared from our content plan (<code className="rounded bg-paper px-1 py-0.5 text-xs">docs/25-article-starters.md</code>).
-              Full articles, verified references and review dates will be published
-              only after source verification and explicit clinical approval by the
-              client.
-            </p>
-          </Notice>
+          <p className="text-center text-sm text-muted-ink">
+            Full articles are being prepared for publication.
+          </p>
         </Container>
-      </section>
+      </div>
 
-      {/* Featured Editorial Brief */}
+      {/* Featured Guide */}
       {featured ? (
         <section
           aria-labelledby="featured-resource-heading"
@@ -74,7 +67,7 @@ export default function ResourcesPage() {
         >
           <Container>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              Featured Editorial Brief
+              Featured Guide
             </p>
 
             <div className="overflow-hidden rounded-[26px] border border-line bg-paper shadow-[0_1px_2px_rgba(46,38,61,0.03)]">
@@ -87,9 +80,6 @@ export default function ResourcesPage() {
                   <div className="mb-4 flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
                       {featured.pillar}
-                    </span>
-                    <span className="inline-flex items-center rounded-full border border-mauve/55 bg-[#F9F2F6] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#6E3B56]">
-                      Draft brief · Coming soon
                     </span>
                   </div>
 
@@ -111,7 +101,7 @@ export default function ResourcesPage() {
 
                   <p className="mt-4 text-xs text-muted-ink">
                     <span className="font-semibold text-ink">Intended for:</span>{" "}
-                    {featured.audience} · Awaiting clinical review
+                    {featured.audience} · Coming soon
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -119,7 +109,7 @@ export default function ResourcesPage() {
                       href={`/resources/${featured.slug}`}
                       variant="primary"
                     >
-                      View Draft Outline
+                      Preview Guide
                       <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.85} />
                     </Button>
                     <Button
@@ -146,7 +136,7 @@ export default function ResourcesPage() {
             id="library-heading"
             eyebrow="Browse by Theme"
             title="Resource library"
-            description="Search by keyword or filter across the five content pillars to preview upcoming educational articles."
+            description="Search by keyword or filter across the five content pillars to preview upcoming educational guides."
             className="mb-9"
           />
 
@@ -159,12 +149,11 @@ export default function ResourcesPage() {
 
       {/* General Enquiry CTA */}
       <CTASection
-        eyebrow="Looking for Personal Support?"
-        title="Articles offer general perspective—not individual guidance."
-        description="If you would like to explore whether a session or educational conversation may be suitable for your situation, you can send a general enquiry."
+        eyebrow="Personalised Conversations"
+        title="Ready to explore support tailored to you?"
+        description="Send a general enquiry to learn how our sessions and educational guidance can support your goals."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{ label: "Explore Support Areas", href: "/support" }}
-        note="This website is not an emergency service. If you or someone else is in immediate danger, call 112 in India or visit the Emergency Support page."
         tone="ivory"
       />
     </>

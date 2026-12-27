@@ -47,11 +47,6 @@ export function ArticleCard({
         <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
           {pillar}
         </span>
-        {!isPublished ? (
-          <span className="inline-flex items-center rounded-full border border-mauve/55 bg-[#F9F2F6] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#6E3B56]">
-            {reviewStatus === "Draft" ? "Draft brief · Coming soon" : reviewStatus}
-          </span>
-        ) : null}
       </div>
 
       <h3 className="font-display text-[1.3rem] leading-[1.28] tracking-[-0.01em] text-ink sm:text-[1.4rem]">
@@ -77,10 +72,10 @@ export function ArticleCard({
               ]
                 .filter(Boolean)
                 .join(" · ")
-            : "Awaiting clinical review"}
+            : "Coming soon"}
         </span>
         <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-primary">
-          <span>{isPublished ? "Read article" : "View outline"}</span>
+          <span>{isPublished ? "Read article" : "Preview guide"}</span>
           <ArrowRight
             aria-hidden="true"
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"

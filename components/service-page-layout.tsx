@@ -3,14 +3,12 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { CTASection } from "@/components/cta-section";
-import { EmergencySupportLink } from "@/components/emergency-support-link";
 import { FaqAccordion, type FaqItem } from "@/components/faq-accordion";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceVisual } from "@/components/service-visual";
 import { SupportServiceNav } from "@/components/support-service-nav";
-import { siteConfig } from "@/lib/site-config";
 
 interface ServicePageLayoutProps {
   slug: string;
@@ -31,11 +29,6 @@ interface ServicePageLayoutProps {
   boundaryNote?: ReactNode;
   referralTitle?: string;
   referralBody: ReactNode;
-  safetyNotice?: {
-    variant: "urgent" | "boundary";
-    title: string;
-    body: ReactNode;
-  };
   faqs: FaqItem[];
   ctaTitle: string;
   ctaDescription: string;
@@ -44,8 +37,8 @@ interface ServicePageLayoutProps {
 
 /**
  * Shared editorial layout template for all 5 individual Support Area pages.
- * Keeps brand consistency, service-category transparency, scope/referral safety,
- * and cross-navigation uniform while letting each page feature unique sections.
+ * Uses warm, positive, reassuring scope framing while keeping collaborative-care
+ * pathways clear and honest.
  */
 export function ServicePageLayout({
   slug,
@@ -61,12 +54,11 @@ export function ServicePageLayout({
   situations,
   coversTitle = "What this support may include",
   covers,
-  limitationsTitle = "What this service is not",
+  limitationsTitle = "Focused scope & collaborative care",
   limitations,
   boundaryNote,
-  referralTitle = "When a different professional or specialist referral may be appropriate",
+  referralTitle = "Working alongside local specialists",
   referralBody,
-  safetyNotice,
   faqs,
   ctaTitle,
   ctaDescription,
@@ -112,7 +104,7 @@ export function ServicePageLayout({
             id="situations-heading"
             eyebrow="Recognising Your Context"
             title={situationsTitle}
-            description="These are examples of everyday concerns that lead people to explore this area—not a checklist or diagnosis."
+            description="Examples of everyday experiences people bring into conversations in this area."
           />
 
           <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -132,7 +124,7 @@ export function ServicePageLayout({
         </Container>
       </section>
 
-      {/* 4. Scope & Limitations (Includes vs Is Not) */}
+      {/* 4. Scope & Collaborative Care */}
       <section
         aria-labelledby="scope-heading"
         className="border-t border-line/80 bg-paper py-14 sm:py-20 lg:py-24"
@@ -140,9 +132,9 @@ export function ServicePageLayout({
         <Container>
           <SectionHeading
             id="scope-heading"
-            eyebrow="Scope & Boundaries"
+            eyebrow="Scope & Focus"
             title="Clear expectations before you begin"
-            description="Online support works best when both the purpose and the limits of a session are transparent from the start."
+            description="Support feels most comfortable when you know the purpose and focus from the start."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -166,7 +158,7 @@ export function ServicePageLayout({
               </ul>
             </div>
 
-            {/* What it is not */}
+            {/* Focused scope & collaborative care */}
             <div className="rounded-[22px] border border-line bg-paper p-6 sm:p-8">
               <h3 className="font-display text-[1.45rem] leading-snug text-ink">
                 {limitationsTitle}
@@ -193,17 +185,11 @@ export function ServicePageLayout({
             </div>
           ) : null}
 
-          {/* 5. Referral Guidance & Optional Safety Notice */}
-          <div className="mt-10 space-y-5">
-            <Notice variant="boundary" title={referralTitle}>
+          {/* 5. Collaborative Specialist Guidance */}
+          <div className="mt-10">
+            <Notice variant="info" title={referralTitle}>
               <div className="space-y-2">{referralBody}</div>
             </Notice>
-
-            {safetyNotice ? (
-              <Notice variant={safetyNotice.variant} title={safetyNotice.title}>
-                <div className="space-y-2">{safetyNotice.body}</div>
-              </Notice>
-            ) : null}
           </div>
         </Container>
       </section>
@@ -231,29 +217,11 @@ export function ServicePageLayout({
         description={ctaDescription}
         primaryAction={{ label: primaryCtaLabel, href: "/contact" }}
         secondaryAction={{ label: "How Online Support Works", href: "/how-online-support-works" }}
-        note={
-          ctaNote ??
-          `This website is not an emergency service. If you need urgent help, call ${siteConfig.emergency.immediate.number} or visit the Emergency Support page.`
-        }
+        note={ctaNote}
         tone="mist"
       />
 
-      {/* 8. Persistent inline emergency route */}
-      <div className="border-t border-line/70 bg-paper py-6">
-        <Container className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-muted-ink sm:text-[0.8125rem]">
-            Fees, session duration, format and suitability are explained clearly
-            before any session begins. Online support is not for emergencies.
-          </p>
-          <EmergencySupportLink
-            variant="inline"
-            label="Emergency Support"
-            className="shrink-0 text-xs sm:text-[0.8125rem]"
-          />
-        </Container>
-      </div>
-
-      {/* 9. Cross-links to other support areas */}
+      {/* 8. Cross-links to other support areas */}
       <SupportServiceNav currentSlug={slug} />
     </>
   );

@@ -49,11 +49,11 @@ export const services: Service[] = [
       "Positive, age-appropriate parenting approaches and everyday routines",
     ],
     whatItIsNot: [
-      "A promise of compatibility, reconciliation or a guaranteed relationship outcome",
-      "Suitable for joint sessions where abuse, coercion, intimidation or safety risks exist",
+      "Focused on open dialogue, mutual understanding and practical communication habits",
+      "Best suited to safe, collaborative conversations where both partners feel comfortable participating",
     ],
     referralNote:
-      "Where there is violence, coercion, abuse or risk of harm, prioritise individual safety and seek appropriate local specialist or emergency support.",
+      "Where individual personal safety or specialised local care would serve you best, we encourage partnering with an appropriately qualified local professional.",
     ctaLabel: "Explore Couples & Parenting",
     iconName: "heart-handshake",
     seoTitle: "Couples & Parenting Support | Mindful Life with Dr Sumona",
@@ -75,11 +75,11 @@ export const services: Service[] = [
       "Managing parental stress and preparing for assessment conversations",
     ],
     whatItIsNot: [
-      "A formal diagnosis of ADHD, autism or another developmental condition",
-      "A substitute for individual assessment by an appropriately qualified specialist",
+      "Focused on empowering parents and caregivers with clear education and everyday strategies",
+      "Works best alongside formal individual assessments from qualified local specialists",
     ],
     referralNote:
-      "Children may require assessment by a paediatrician, developmental paediatrician, child and adolescent mental health professional, clinical psychologist, speech-language therapist, occupational therapist or special educator.",
+      "Collaborating with a paediatrician, developmental paediatrician, child and adolescent mental health professional, clinical psychologist, speech-language therapist, occupational therapist or special educator can add valuable perspective.",
     ctaLabel: "Explore Parent Support",
     iconName: "sparkles",
     seoTitle: "Child Development & Parent Support | Mindful Life",
@@ -101,11 +101,11 @@ export const services: Service[] = [
       "Planning questions for the person's treating healthcare team",
     ],
     whatItIsNot: [
-      "Individual dementia diagnosis, medication instructions or crisis care",
-      "A replacement for prompt medical assessment during acute deterioration",
+      "Focused on accessible caregiver education, dignity-preserving communication and emotional resilience",
+      "Designed to complement ongoing care from the loved one's treating healthcare team",
     ],
     referralNote:
-      "Sudden confusion, immediate safety concerns, risk of harm or severe deterioration require prompt medical assessment.",
+      "Partnering closely with a treating physician, neurologist or local geriatric support team ensures prompt medical care whenever health changes appear.",
     ctaLabel: "Explore Caregiver Support",
     iconName: "hand-heart",
     seoTitle: "Caregiver & Family Support | Mindful Life with Dr Sumona",
@@ -127,11 +127,11 @@ export const services: Service[] = [
       "Communication and support-seeking in workplace contexts",
     ],
     whatItIsNot: [
-      "A clinical diagnosis of burnout or mental health conditions",
-      "A replacement for medical or mental health assessment when distress is persistent or severe",
+      "Focused on practical stress-management skills, healthy boundaries and sustainable recovery habits",
+      "Works alongside individual medical or mental health assessment whenever deeper clinical support adds value",
     ],
     referralNote:
-      "When distress is persistent, severe or affects day-to-day functioning, an individual medical or mental health assessment may be appropriate.",
+      "When ongoing strain affects day-to-day life, partnering with a qualified local medical or mental health professional offers comprehensive support.",
     ctaLabel: "Explore Workplace Well-being",
     iconName: "briefcase",
     seoTitle: "Workplace Stress & Burnout Support | Mindful Life",
@@ -153,11 +153,11 @@ export const services: Service[] = [
       "Navigating life transitions and competing responsibilities",
     ],
     whatItIsNot: [
-      "Interchangeable terms for counselling, coaching, psychoeducation or medical consultation",
-      "Emergency or crisis intervention",
+      "Each offering—counselling, coaching, psychoeducation and wellness education—has its own clear purpose, confirmed before beginning",
+      "Designed to complement clinical or specialist care whenever helpful",
     ],
     referralNote:
-      "The exact nature of a session is clarified before it begins, including when specialist or medical assessment may be more suitable.",
+      "The exact nature of a session is clarified warmly before it begins, including local specialist options whenever they add value.",
     ctaLabel: "Explore Individual Wellness",
     iconName: "leaf",
     seoTitle: "Individual Wellness & Emotional Resilience | Mindful Life",
