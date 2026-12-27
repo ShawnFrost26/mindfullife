@@ -130,8 +130,15 @@ export default function HomePage() {
               </div>
             ))}
 
-            {featuredServicesSecondary.map((service) => (
-              <div key={service.slug} className="lg:col-span-2">
+            {featuredServicesSecondary.map((service, index) => (
+              <div
+                key={service.slug}
+                className={
+                  index === featuredServicesSecondary.length - 1
+                    ? "md:col-span-2 lg:col-span-2"
+                    : "lg:col-span-2"
+                }
+              >
                 <ServiceCard
                   title={service.title}
                   description={service.shortDescription}

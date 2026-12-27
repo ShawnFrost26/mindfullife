@@ -104,7 +104,7 @@ export default function ResourcesPage() {
                     {featured.audience} · Coming soon
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                     <Button
                       href={`/resources/${featured.slug}`}
                       variant="primary"

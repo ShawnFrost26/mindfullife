@@ -63,7 +63,7 @@ export function LegalPageLayout({
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             {/* On-page section links */}
             <aside className="lg:col-span-4">
-              <div className="rounded-[20px] border border-line bg-ivory p-5 lg:sticky lg:top-32">
+              <div className="rounded-[20px] border border-line bg-ivory p-5 lg:sticky lg:top-24">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                   On this page
                 </h2>
@@ -111,7 +111,7 @@ export function LegalPageLayout({
                 <section
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-32 border-b border-line/80 pb-8 last:border-b-0"
+                  className="scroll-mt-24 border-b border-line/80 pb-8 last:border-b-0"
                 >
                   <h2 className="font-display text-[1.5rem] leading-snug text-ink sm:text-[1.7rem]">
                     {section.title}

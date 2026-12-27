@@ -234,12 +234,12 @@ export function EditorialVisual({
     <div
       aria-hidden="true"
       className={cn(
-        "relative mx-auto w-full max-w-[440px] lg:max-w-none",
+        "relative mx-auto w-full max-w-[440px] sm:pb-3 sm:pr-3 lg:max-w-none",
         className,
       )}
     >
-      {/* Offset paper frame behind main arch for refined print-editorial depth */}
-      <div className="pointer-events-none absolute -bottom-3 -right-3 hidden h-full w-full rounded-t-[999px] rounded-b-[28px] border border-line bg-paper/70 sm:block" />
+      {/* Offset paper frame tucked inside wrapper bounds for symmetrical margins at every width */}
+      <div className="pointer-events-none absolute bottom-0 right-0 hidden h-[calc(100%-0.75rem)] w-[calc(100%-0.75rem)] rounded-t-[999px] rounded-b-[28px] border border-line bg-paper/70 sm:block" />
 
       <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-line bg-mist/85 px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12">
         <div className="pointer-events-none absolute inset-3 rounded-t-[999px] rounded-b-[22px] border border-lavender/30" />

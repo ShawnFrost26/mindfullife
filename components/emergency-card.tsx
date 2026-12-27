@@ -66,7 +66,7 @@ export function EmergencyCard({
         {description}
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={href}
           className={cn(

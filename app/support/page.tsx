@@ -120,14 +120,20 @@ export default function SupportOverviewPage() {
             id="all-areas-heading"
             eyebrow="Five Areas of Support"
             title="Explore where you would like to begin"
-            description="Select any area below to read what it may cover, who it is designed for, its scope and limitations, and when a different specialist referral may help."
+            description="Select any area below to explore its focus, who it is designed for, and how local specialists can complement it."
           />
 
           <div className="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
             {services.map((service, index) => (
               <div
                 key={service.slug}
-                className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+                className={
+                  index < 2
+                    ? "lg:col-span-3"
+                    : index === services.length - 1
+                      ? "md:col-span-2 lg:col-span-2"
+                      : "lg:col-span-2"
+                }
               >
                 <div className="flex h-full flex-col gap-3">
                   <ServiceCard

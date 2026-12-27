@@ -132,7 +132,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
             aria-pressed={selectedPillar === "All"}
             onClick={() => setSelectedPillar("All")}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-[0.8125rem]",
+              "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:min-h-9 sm:text-[0.8125rem]",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selectedPillar === "All"
                 ? "border-primary bg-primary text-paper"
@@ -163,7 +163,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
                 aria-pressed={active}
                 onClick={() => setSelectedPillar(pillar)}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-[0.8125rem]",
+                  "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:min-h-9 sm:text-[0.8125rem]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
                     ? "border-primary bg-primary text-paper"
@@ -211,7 +211,7 @@ export function ResourceBrowser({ articles, pillars }: ResourceBrowserProps) {
           </h3>
           <p className="mx-auto mt-2.5 max-w-[46ch] text-sm leading-relaxed text-muted-ink">
             Try a different keyword or clear the active category filter to view
-            all upcoming editorial briefs.
+            all upcoming guides.
           </p>
           {hasActiveFilters ? (
             <div className="mt-6">

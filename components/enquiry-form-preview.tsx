@@ -408,7 +408,7 @@ export function EnquiryFormPreview() {
         </div>
 
         <div className="border-t border-line/80 pt-5">
-          <Button type="submit" variant="primary" size="lg">
+          <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
             Send Enquiry
           </Button>
         </div>

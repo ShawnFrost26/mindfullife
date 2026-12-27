@@ -44,6 +44,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -55,6 +56,7 @@
     color: var(--ink);
     font-size: 1rem;
     line-height: 1.65;
+    overflow-x: clip;
   }
 
   h1,

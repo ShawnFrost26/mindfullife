@@ -22,14 +22,17 @@ export function ProcessSteps({
         "grid gap-5",
         columns === 2 && "sm:grid-cols-2",
         columns === 3 && "md:grid-cols-3",
-        columns === 5 && "md:grid-cols-2 lg:grid-cols-5",
+        columns === 5 && "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
         className,
       )}
     >
       {steps.map((step, index) => (
         <li
           key={step.title}
-          className="flex gap-4 rounded-[18px] border border-line bg-paper p-5 sm:p-6"
+          className={cn(
+            "flex gap-4 rounded-[18px] border border-line bg-paper p-5 sm:p-6",
+            columns === 5 && "xl:flex-col xl:gap-3",
+          )}
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mist font-display text-base text-primary">
             {index + 1}

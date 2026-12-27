@@ -53,7 +53,7 @@ export function Button(props: ButtonProps) {
 
   const isText = variant === "text";
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-medium tracking-[-0.005em] transition-colors transition-transform duration-200 ease-out",
+    "inline-flex items-center justify-center gap-2 text-center font-medium tracking-[-0.005em] transition-all duration-200 ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     "disabled:opacity-55 disabled:pointer-events-none disabled:cursor-not-allowed",
     isText ? "rounded-sm" : "rounded-[12px]",

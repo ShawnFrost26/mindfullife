@@ -86,7 +86,7 @@ export default function AboutPage() {
       >
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="mx-auto w-full max-w-[340px] lg:sticky lg:top-32 lg:col-span-4 lg:max-w-none">
+            <div className="mx-auto w-full max-w-[340px] lg:sticky lg:top-24 lg:col-span-4 lg:max-w-none">
               {/* TODO: Replace with client-approved portrait of Dr Sumona Paul */}
               <EditorialVisual variant="portrait-placeholder" />
             </div>

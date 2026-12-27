@@ -22,6 +22,21 @@ export function MobileNavigation() {
     setOpen(false);
   }, [pathname]);
 
+  // Auto-close mobile drawer and release scroll lock if resized to desktop (lg >= 1024px)
+  useEffect(() => {
+    if (!open) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    function handleChange(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
+    if (mq.matches) {
+      setOpen(false);
+      return;
+    }
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
+  }, [open]);
+
   // Escape-key handling, scroll lock, and initial focus when opened
   useEffect(() => {
     if (!open) return;
@@ -84,7 +99,7 @@ export function MobileNavigation() {
           <div
             aria-hidden="true"
             onClick={() => setOpen(false)}
-            className="fixed inset-x-0 bottom-0 top-[var(--header-offset,104px)] z-40 bg-ink/25 backdrop-blur-[1px]"
+            className="fixed inset-x-0 bottom-0 top-[var(--header-offset,69px)] z-40 bg-ink/25 backdrop-blur-[1px]"
           />
 
           <div
@@ -93,7 +108,7 @@ export function MobileNavigation() {
             aria-modal="false"
             aria-label="Mobile navigation"
             className={cn(
-              "fixed inset-x-0 top-[var(--header-offset,104px)] z-50 max-h-[calc(100dvh-var(--header-offset,104px))] overflow-y-auto",
+              "fixed inset-x-0 top-[var(--header-offset,69px)] z-50 max-h-[calc(100dvh-var(--header-offset,69px))] overflow-y-auto",
               "border-b border-line bg-ivory px-5 pb-7 pt-4 shadow-[0_20px_50px_-24px_rgba(46,38,61,0.3)]",
               "mobile-drawer",
             )}

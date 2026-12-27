@@ -113,7 +113,7 @@ export default async function ArticleDetailPage({
             />
 
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <div className="mb-4 flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
                     {article.pillar}
@@ -284,7 +284,7 @@ export default async function ArticleDetailPage({
               </div>
 
               {/* Clean Sidebar */}
-              <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start lg:col-span-4">
+              <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start lg:col-span-4">
                 <div className="rounded-[20px] border border-line bg-mist/55 p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                     Related Support Area
