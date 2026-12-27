@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/*
+ * Mindful Life with Dr Sumona — Design Tokens (docs/03-visual-design-system.md)
+ * Tailwind v4 @theme block generates utility classes (bg-ivory, text-ink, border-line, etc.)
+ */
+:root {
+  --ink: #253633;
+  --forest: #3f5a50;
+  --sage: #82958a;
+  --mist: #e8eee9;
+  --ivory: #faf8f3;
+  --paper: #ffffff;
+  --clay: #c98e7d;
+  --muted: #687873;
+  /* Accessible darkened variant of --muted (~5.9:1 on Ivory, ~5.3:1 on Mist) for WCAG 2.2 AA body/meta text */
+  --muted-ink: #54645f;
+  --line: #dde4de;
+
+  /* Persistent mobile header height (utility strip + main bar + borders) */
+  --header-offset: 106px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-mist: var(--mist);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-clay: var(--clay);
+  --color-muted: var(--muted);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-dm-serif), "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--mist);
+    color: var(--ink);
+  }
+
+  /* Clear, accessible keyboard focus indicator (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle, restrained panel reveal animations */
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-panel {
+  animation: panel-reveal 160ms ease-out;
+}
+
+.mobile-drawer {
+  animation: panel-reveal 180ms ease-out;
+}
+
+/* Respect user motion preferences (docs/03 & docs/19) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
