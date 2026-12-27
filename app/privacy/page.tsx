@@ -60,14 +60,21 @@ const sections: LegalSection[] = [
     id: "sharing-providers",
     title: "4. Sharing and service providers",
     content: (
-      <p>
-        This draft intentionally avoids making blanket claims that information
-        is &ldquo;never shared&rdquo; before actual hosting, email and form
-        providers are chosen and documented.
-      </p>
+      <>
+        <p>
+          Online video sessions are planned to take place via{" "}
+          <strong>Google Meet</strong>. When a session is arranged, your email
+          address may be used to share a private session invitation.
+        </p>
+        <p>
+          This draft intentionally avoids making blanket claims that information
+          is &ldquo;never shared&rdquo; before actual hosting, email and form
+          providers are chosen and documented.
+        </p>
+      </>
     ),
     pendingApproval:
-      "Exact list of hosting, email and form-processing vendors, hosting region, data received by each provider, and applicable safeguards.",
+      "Exact list of hosting, email and form-processing vendors, Google Workspace / Google Meet account settings (including recording, transcription and data-handling settings), hosting region, and applicable safeguards.",
   },
   {
     id: "retention-security",

@@ -24,7 +24,7 @@ const processSteps = [
   {
     title: "Clarify the service",
     description:
-      "Before any session is arranged, we explain clearly whether the focus is counselling, coaching, psychoeducation, wellness education or a medical consultation—along with format, scheduling and session details.",
+      "Before any session is arranged, we explain clearly whether the focus is counselling, coaching, psychoeducation, wellness education or a medical consultation—along with Google Meet session details, scheduling and format.",
   },
   {
     title: "Confirm suitability",
@@ -73,7 +73,7 @@ const sessionPrepItems = [
   },
   {
     Icon: Wifi,
-    text: "Use a reliable device and steady internet connection.",
+    text: "Use a reliable device and steady internet connection with a browser or the Google Meet app.",
   },
   {
     Icon: ShieldCheck,

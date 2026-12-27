@@ -51,6 +51,7 @@ export const siteConfig = {
   // Unpublished contact fields remain null until confirmed and approved by client.
   // Never render placeholder tokens as live mailto:/tel:/https: links.
   contact: {
+    sessionPlatform: "Google Meet", // TODO: confirm Google Workspace tier, recording/AI-notes off & host-controls before launch
     publicEmail: null as string | null, // TODO: [[PUBLIC_EMAIL]]
     publicPhone: null as string | null, // TODO: [[PUBLIC_PHONE]]
     bookingUrl: null as string | null, // TODO: [[BOOKING_URL]]
