@@ -44,13 +44,13 @@ export function ServiceCard({
       href={href}
       className={cn(
         "group relative flex h-full flex-col rounded-[20px] border border-line bg-paper p-6 sm:p-7",
-        "shadow-[0_1px_2px_rgba(37,54,51,0.03)] transition-all duration-250 ease-out",
-        "hover:border-sage/75 hover:shadow-[0_10px_30px_-18px_rgba(37,54,51,0.18)] hover:-translate-y-0.5",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+        "shadow-[0_1px_2px_rgba(46,38,61,0.03)] transition-all duration-250 ease-out",
+        "hover:border-lavender/75 hover:shadow-[0_10px_30px_-18px_rgba(46,38,61,0.2)] hover:-translate-y-0.5",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         className,
       )}
     >
-      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[14px] bg-mist text-forest transition-colors duration-200 group-hover:bg-forest group-hover:text-paper">
+      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[14px] bg-mist text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-paper">
         <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.65} />
       </div>
 
@@ -68,7 +68,7 @@ export function ServiceCard({
         {description}
       </p>
 
-      <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-forest">
+      <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
         <span className="underline-offset-4 group-hover:underline">{ctaLabel}</span>
         <ArrowRight
           aria-hidden="true"

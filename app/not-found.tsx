@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <section className="py-20 sm:py-28">
       <Container size="narrow" className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
           Page Not Found
         </p>
         <h1 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">

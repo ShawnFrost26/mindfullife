@@ -19,16 +19,16 @@ export const metadata = createPageMetadata({
 });
 
 const colorTokens = [
-  { name: "Ink", token: "--ink", hex: "#253633", swatch: "bg-ink", usage: "Main headings & body text" },
-  { name: "Forest", token: "--forest", hex: "#3F5A50", swatch: "bg-forest", usage: "Primary buttons, links, accents" },
-  { name: "Sage", token: "--sage", hex: "#82958A", swatch: "bg-sage", usage: "Decorative accents, icons" },
-  { name: "Mist", token: "--mist", hex: "#E8EEE9", swatch: "bg-mist", usage: "Soft section backgrounds" },
-  { name: "Ivory", token: "--ivory", hex: "#FAF8F3", swatch: "bg-ivory", usage: "Primary page background" },
+  { name: "Deep Plum Ink", token: "--ink", hex: "#2E263D", swatch: "bg-ink", usage: "Main headings & body text (13.6:1 on Ivory)" },
+  { name: "Deep Lavender", token: "--primary", hex: "#5B4B75", swatch: "bg-primary", usage: "Primary buttons, links, accents (7.8:1 w/ white)" },
+  { name: "Dusty Lavender", token: "--lavender", hex: "#9686B0", swatch: "bg-lavender", usage: "Decorative accents, icons & hover borders" },
+  { name: "Lavender Mist", token: "--mist", hex: "#EFEBF5", swatch: "bg-mist", usage: "Soft lilac section backgrounds" },
+  { name: "Lavender Ivory", token: "--ivory", hex: "#FAF8FC", swatch: "bg-ivory", usage: "Airy main page background" },
   { name: "Paper", token: "--paper", hex: "#FFFFFF", swatch: "bg-paper", usage: "Cards & content surfaces" },
-  { name: "Clay", token: "--clay", hex: "#C98E7D", swatch: "bg-clay", usage: "Small warm accent only" },
-  { name: "Muted", token: "--muted", hex: "#687873", swatch: "bg-muted", usage: "Documented muted token (use --muted-ink for body AA)" },
-  { name: "Muted Ink (AA)", token: "--muted-ink", hex: "#54645F", swatch: "bg-muted-ink", usage: "Secondary copy (5.9:1 on Ivory, 5.3:1 on Mist)" },
-  { name: "Border", token: "--line", hex: "#DDE4DE", swatch: "bg-line", usage: "Subtle borders & dividers" },
+  { name: "Dusty Mauve", token: "--mauve", hex: "#C399AE", swatch: "bg-mauve", usage: "Small warm accent only (5.8:1 on Ink)" },
+  { name: "Muted Plum", token: "--muted", hex: "#6E6480", swatch: "bg-muted", usage: "Secondary text (5.2:1 on Ivory, 4.7:1 on Mist)" },
+  { name: "Muted Ink (AAA)", token: "--muted-ink", hex: "#5B516D", swatch: "bg-muted-ink", usage: "Crisp secondary copy (7.0:1 on Ivory, 6.3:1 on Mist)" },
+  { name: "Lavender Border", token: "--line", hex: "#E0D9EA", swatch: "bg-line", usage: "Subtle borders & dividers" },
 ];
 
 const plannedRoutes = [
@@ -80,8 +80,8 @@ export default function FoundationPreviewPage() {
         <Container>
           <SectionHeading
             eyebrow="Design Tokens"
-            title="Colour palette"
-            description="Initial tokens from docs/03-visual-design-system.md. Secondary text uses --muted-ink (#54645F) to ensure comfortable WCAG 2.2 AA contrast on both Ivory and Mist."
+            title="Lavender colour palette"
+            description="Refined, calm lavender palette with deep plum-slate typography. Every text pairing meets WCAG 2.2 AA contrast (and most meet AAA) across Ivory, Mist, and Paper."
           />
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -237,7 +237,7 @@ export default function FoundationPreviewPage() {
               <li key={route.href}>
                 <Link
                   href={route.href}
-                  className="block rounded-[14px] border border-line bg-paper px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-sage/75 hover:bg-mist/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  className="block rounded-[14px] border border-line bg-paper px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-lavender/75 hover:bg-mist/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {route.label}
                 </Link>
@@ -250,7 +250,7 @@ export default function FoundationPreviewPage() {
       <CTASection
         eyebrow="Component Preview"
         title="CTASection component ready for Phases 2–4"
-        description="Non-coercive call-to-action band supporting ivory, mist, and forest surface tones."
+        description="Non-coercive call-to-action band supporting ivory, mist, and deep lavender surface tones."
         primaryAction={{ label: "Make an Enquiry", href: "/contact" }}
         secondaryAction={{ label: "Explore Support", href: "/support" }}
         note="This website is not an emergency service. For urgent help, visit the Emergency Support page."

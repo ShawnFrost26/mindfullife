@@ -27,15 +27,15 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-forest text-paper border border-forest shadow-xs hover:bg-ink hover:border-ink active:translate-y-px",
+    "bg-primary text-paper border border-primary shadow-xs hover:bg-ink hover:border-ink active:translate-y-px",
   secondary:
-    "bg-paper/80 text-ink border border-line hover:bg-mist hover:border-sage/70 active:translate-y-px",
+    "bg-paper/85 text-ink border border-line hover:bg-mist hover:border-lavender/70 active:translate-y-px",
   "outline-light":
     "bg-transparent text-paper border border-paper/45 hover:bg-paper/12 hover:border-paper/80 active:translate-y-px",
   ghost:
     "bg-transparent text-ink border border-transparent hover:bg-mist/80",
   text:
-    "bg-transparent text-forest border border-transparent px-0 min-h-0 h-auto rounded-sm underline underline-offset-4 decoration-sage/80 hover:decoration-forest hover:text-ink",
+    "bg-transparent text-primary border border-transparent px-0 min-h-0 h-auto rounded-sm underline underline-offset-4 decoration-lavender/85 hover:decoration-primary hover:text-ink",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -54,7 +54,7 @@ export function Button(props: ButtonProps) {
   const isText = variant === "text";
   const classes = cn(
     "inline-flex items-center justify-center gap-2 font-medium tracking-[-0.005em] transition-colors transition-transform duration-200 ease-out",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     "disabled:opacity-55 disabled:pointer-events-none disabled:cursor-not-allowed",
     isText ? "rounded-sm" : "rounded-[12px]",
     !isText && sizeClasses[size],

@@ -46,16 +46,16 @@ export default function EmergencySupportPage() {
           <div className="flex flex-wrap gap-3">
             <a
               href={teleManas.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-forest px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-primary px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Phone aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
               <span>Call {teleManas.number}</span>
             </a>
             <a
               href={teleManas.altHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <Phone aria-hidden="true" className="h-4 w-4 text-forest" strokeWidth={2} />
+              <Phone aria-hidden="true" className="h-4 w-4 text-primary" strokeWidth={2} />
               <span>Call {teleManas.altNumber}</span>
             </a>
           </div>

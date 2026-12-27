@@ -28,19 +28,19 @@ const variantStyles: Record<
 > = {
   info: {
     wrapper: "border-line bg-mist/60 text-ink",
-    icon: "text-forest",
+    icon: "text-primary",
     title: "text-ink",
     Icon: Info,
   },
   boundary: {
-    wrapper: "border-sage/55 bg-paper text-ink",
-    icon: "text-forest",
+    wrapper: "border-lavender/55 bg-paper text-ink",
+    icon: "text-primary",
     title: "text-ink",
     Icon: AlertCircle,
   },
   draft: {
-    wrapper: "border-clay/65 bg-[#FBF4F1] text-ink",
-    icon: "text-[#8A4E3E]",
+    wrapper: "border-mauve/65 bg-[#F9F2F6] text-ink",
+    icon: "text-[#6E3B56]",
     title: "text-ink",
     Icon: FileEdit,
   },

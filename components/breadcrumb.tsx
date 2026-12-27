@@ -26,14 +26,14 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               {index > 0 ? (
                 <ChevronRight
                   aria-hidden="true"
-                  className="mx-1.5 h-3.5 w-3.5 shrink-0 text-sage"
+                  className="mx-1.5 h-3.5 w-3.5 shrink-0 text-lavender"
                   strokeWidth={1.75}
                 />
               ) : null}
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="rounded-sm transition-colors hover:text-forest hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  className="rounded-sm transition-colors hover:text-primary hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {item.label}
                 </Link>

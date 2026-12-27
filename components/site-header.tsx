@@ -25,9 +25,9 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${siteConfig.fullName} — Home`}
-          className="group flex shrink-0 flex-col rounded-sm leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+          className="group flex shrink-0 flex-col rounded-sm leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          <span className="font-display text-[1.45rem] tracking-[-0.02em] text-ink transition-colors group-hover:text-forest sm:text-[1.6rem]">
+          <span className="font-display text-[1.45rem] tracking-[-0.02em] text-ink transition-colors group-hover:text-primary sm:text-[1.6rem]">
             {siteConfig.brandName}
           </span>
           <span className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted-ink">

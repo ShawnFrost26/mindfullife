@@ -33,18 +33,18 @@ export function ArticleCard({
       href={href}
       className={cn(
         "group flex h-full flex-col rounded-[20px] border border-line bg-paper p-6 sm:p-7",
-        "shadow-[0_1px_2px_rgba(37,54,51,0.03)] transition-all duration-250 ease-out",
-        "hover:border-sage/75 hover:shadow-[0_10px_30px_-18px_rgba(37,54,51,0.18)] hover:-translate-y-0.5",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+        "shadow-[0_1px_2px_rgba(46,38,61,0.03)] transition-all duration-250 ease-out",
+        "hover:border-lavender/75 hover:shadow-[0_10px_30px_-18px_rgba(46,38,61,0.2)] hover:-translate-y-0.5",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         className,
       )}
     >
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-forest">
+        <span className="inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-primary">
           {pillar}
         </span>
         {!isPublished ? (
-          <span className="inline-flex items-center rounded-full border border-clay/50 bg-[#FBF4F1] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#7D4435]">
+          <span className="inline-flex items-center rounded-full border border-mauve/55 bg-[#F9F2F6] px-2.5 py-0.5 text-[0.72rem] font-medium text-[#6E3B56]">
             {reviewStatus === "Draft" ? "Draft brief" : "Coming soon"}
           </span>
         ) : null}
@@ -62,7 +62,7 @@ export function ArticleCard({
         <span className="text-xs text-muted-ink">
           {isPublished ? publishedAt : "Awaiting clinical review"}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-medium text-forest">
+        <span className="inline-flex items-center gap-1.5 font-medium text-primary">
           <span>{isPublished ? "Read article" : "View outline"}</span>
           <ArrowRight
             aria-hidden="true"

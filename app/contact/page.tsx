@@ -30,14 +30,14 @@ export default function ContactPage() {
           emergencies. If you or someone else is in immediate danger, please call{" "}
           <a
             href="tel:112"
-            className="font-semibold text-forest underline underline-offset-4"
+            className="font-semibold text-primary underline underline-offset-4"
           >
             112
           </a>{" "}
           or visit the{" "}
           <a
             href="/emergency-support"
-            className="font-semibold text-forest underline underline-offset-4"
+            className="font-semibold text-primary underline underline-offset-4"
           >
             Emergency Support
           </a>{" "}

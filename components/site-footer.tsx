@@ -123,7 +123,7 @@ export function SiteFooter() {
                 client confirmation. Please use the preview{" "}
                 <Link
                   href="/contact"
-                  className="text-paper underline decoration-sage underline-offset-4 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
+                  className="text-paper underline decoration-lavender underline-offset-4 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
                 >
                   enquiry page
                 </Link>{" "}
@@ -131,7 +131,7 @@ export function SiteFooter() {
               </p>
             )}
 
-            <div className="mt-6 rounded-[14px] border border-clay/35 bg-paper/[0.04] p-4">
+            <div className="mt-6 rounded-[14px] border border-mauve/40 bg-paper/[0.04] p-4">
               <EmergencySupportLink variant="footer" />
               <p className="mt-2 text-xs leading-[1.6] text-mist/80">
                 {emergency.footerWarning}

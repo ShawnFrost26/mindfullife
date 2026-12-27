@@ -16,7 +16,7 @@ interface CTASectionProps {
     href: string;
   };
   note?: ReactNode;
-  tone?: "mist" | "forest" | "ivory";
+  tone?: "mist" | "primary" | "ivory";
   className?: string;
 }
 
@@ -30,7 +30,7 @@ export function CTASection({
   tone = "mist",
   className,
 }: CTASectionProps) {
-  const isForest = tone === "forest";
+  const isDark = tone === "primary";
 
   return (
     <section
@@ -38,7 +38,7 @@ export function CTASection({
         "py-14 sm:py-20 lg:py-24",
         tone === "mist" && "bg-mist/65 border-t border-line/80",
         tone === "ivory" && "bg-ivory border-t border-line/80",
-        tone === "forest" && "bg-forest text-paper",
+        tone === "primary" && "bg-primary text-paper",
         className,
       )}
     >
@@ -46,9 +46,9 @@ export function CTASection({
         <div
           className={cn(
             "rounded-[24px] px-6 py-10 sm:px-10 sm:py-14 lg:px-14",
-            isForest
+            isDark
               ? "border border-paper/15 bg-ink/15"
-              : "border border-line bg-paper shadow-[0_1px_2px_rgba(37,54,51,0.03)]",
+              : "border border-line bg-paper shadow-[0_1px_2px_rgba(46,38,61,0.03)]",
           )}
         >
           <div className="mx-auto max-w-2xl text-center">
@@ -56,7 +56,7 @@ export function CTASection({
               <p
                 className={cn(
                   "mb-3 text-xs font-semibold uppercase tracking-[0.14em]",
-                  isForest ? "text-mist" : "text-forest",
+                  isDark ? "text-mist" : "text-primary",
                 )}
               >
                 {eyebrow}
@@ -66,7 +66,7 @@ export function CTASection({
             <h2
               className={cn(
                 "font-display text-[1.75rem] leading-[1.16] tracking-[-0.015em] text-balance sm:text-[2.25rem]",
-                isForest ? "text-paper" : "text-ink",
+                isDark ? "text-paper" : "text-ink",
               )}
             >
               {title}
@@ -76,7 +76,7 @@ export function CTASection({
               <div
                 className={cn(
                   "mx-auto mt-4 max-w-[56ch] text-base leading-[1.68]",
-                  isForest ? "text-mist/95" : "text-muted-ink",
+                  isDark ? "text-mist/95" : "text-muted-ink",
                 )}
               >
                 {description}
@@ -86,16 +86,16 @@ export function CTASection({
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button
                 href={primaryAction.href}
-                variant={isForest ? "secondary" : "primary"}
+                variant={isDark ? "secondary" : "primary"}
                 size="lg"
-                className={isForest ? "bg-paper text-ink border-paper hover:bg-ivory" : undefined}
+                className={isDark ? "bg-paper text-ink border-paper hover:bg-ivory" : undefined}
               >
                 {primaryAction.label}
               </Button>
               {secondaryAction ? (
                 <Button
                   href={secondaryAction.href}
-                  variant={isForest ? "outline-light" : "secondary"}
+                  variant={isDark ? "outline-light" : "secondary"}
                   size="lg"
                 >
                   {secondaryAction.label}
@@ -107,7 +107,7 @@ export function CTASection({
               <p
                 className={cn(
                   "mx-auto mt-6 max-w-[56ch] text-xs leading-relaxed sm:text-[0.8125rem]",
-                  isForest ? "text-mist/85" : "text-muted-ink",
+                  isDark ? "text-mist/85" : "text-muted-ink",
                 )}
               >
                 {note}

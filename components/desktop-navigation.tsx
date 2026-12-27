@@ -12,10 +12,10 @@ export function DesktopNavigation() {
   function navLinkClasses(active: boolean) {
     return cn(
       "inline-flex items-center rounded-md px-2.5 py-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150",
-      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
       active
-        ? "text-forest underline decoration-forest/70 decoration-2 underline-offset-[6px]"
-        : "text-ink/85 hover:text-forest",
+        ? "text-primary underline decoration-primary/70 decoration-2 underline-offset-[6px]"
+        : "text-ink/85 hover:text-primary",
     );
   }
 

@@ -47,7 +47,7 @@ export function PageHero({
         >
           <div className={cn(Boolean(aside) && "lg:col-span-7")}>
             {eyebrow ? (
-              <p className="mb-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+              <p className="mb-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 {eyebrow}
               </p>
             ) : null}

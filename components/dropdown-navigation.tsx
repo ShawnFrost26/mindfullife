@@ -83,20 +83,20 @@ export function DropdownNavigation({
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
           "inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           isActive || open
-            ? "text-forest"
-            : "text-ink/85 hover:text-forest",
+            ? "text-primary"
+            : "text-ink/85 hover:text-primary",
         )}
       >
-        <span className={cn(isActive && "underline decoration-forest/70 decoration-2 underline-offset-[6px]")}>
+        <span className={cn(isActive && "underline decoration-primary/70 decoration-2 underline-offset-[6px]")}>
           {label}
         </span>
         <ChevronDown
           aria-hidden="true"
           className={cn(
-            "h-4 w-4 text-sage transition-transform duration-200",
-            open && "rotate-180 text-forest",
+            "h-4 w-4 text-lavender transition-transform duration-200",
+            open && "rotate-180 text-primary",
           )}
           strokeWidth={1.85}
         />
@@ -109,7 +109,7 @@ export function DropdownNavigation({
           className={cn(
             "absolute left-1/2 top-full z-50 mt-3 w-[340px] -translate-x-1/2",
             "rounded-[20px] border border-line bg-paper p-2.5",
-            "shadow-[0_18px_48px_-20px_rgba(37,54,51,0.22)]",
+            "shadow-[0_18px_48px_-20px_rgba(46,38,61,0.24)]",
             "dropdown-panel",
           )}
         >
@@ -117,7 +117,7 @@ export function DropdownNavigation({
             <Link
               href={overviewHref}
               onClick={() => setOpen(false)}
-              className="group flex items-center justify-between rounded-lg px-1 py-0.5 text-sm font-semibold text-forest transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              className="group flex items-center justify-between rounded-lg px-1 py-0.5 text-sm font-semibold text-primary transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>{overviewLabel}</span>
               <ArrowRight
@@ -140,7 +140,7 @@ export function DropdownNavigation({
                     onClick={() => setOpen(false)}
                     className={cn(
                       "block rounded-[12px] px-3 py-2.5 transition-colors duration-150",
-                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                       itemActive
                         ? "bg-mist text-ink"
                         : "hover:bg-mist/65 text-ink",

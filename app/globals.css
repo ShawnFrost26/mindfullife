@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Mindful Life with Dr Sumona — Design Tokens (docs/03-visual-design-system.md)
- * Tailwind v4 @theme block generates utility classes (bg-ivory, text-ink, border-line, etc.)
+ * Mindful Life with Dr Sumona — Lavender Design Tokens
+ * Refined editorial lavender palette (calm, grounded, non-mystical).
+ * Updated per client direction from the initial green tokens in docs/03-visual-design-system.md.
+ * Tailwind v4 @theme block generates utility classes (bg-ivory, text-ink, bg-primary, border-line, etc.)
  */
 :root {
-  --ink: #253633;
-  --forest: #3f5a50;
-  --sage: #82958a;
-  --mist: #e8eee9;
-  --ivory: #faf8f3;
-  --paper: #ffffff;
-  --clay: #c98e7d;
-  --muted: #687873;
-  /* Accessible darkened variant of --muted (~5.9:1 on Ivory, ~5.3:1 on Mist) for WCAG 2.2 AA body/meta text */
-  --muted-ink: #54645f;
-  --line: #dde4de;
+  --ink: #2e263d;          /* Deep plum-slate for headings & body text (13.6:1 on Ivory) */
+  --primary: #5b4b75;      /* Deep lavender for primary buttons, links & accents (7.4:1 on Ivory, 7.8:1 w/ white) */
+  --lavender: #9686b0;     /* Dusty lavender for decorative accents, icons & hover borders */
+  --mist: #efebf5;         /* Whisper-soft lilac mist for subtle section backgrounds */
+  --ivory: #faf8fc;        /* Airy alabaster-lavender main page background */
+  --paper: #ffffff;        /* Crisp white cards & content surfaces */
+  --mauve: #c399ae;        /* Delicate dusty mauve for small warm accents (5.8:1 on Ink) */
+  --muted: #6e6480;        /* Muted plum secondary token (5.2:1 on Ivory, 4.7:1 on Mist — WCAG AA) */
+  --muted-ink: #5b516d;    /* Deep muted plum for crisp secondary copy (7.0:1 on Ivory, 6.3:1 on Mist — WCAG AAA) */
+  --line: #e0d9ea;         /* Soft lavender-grey borders & dividers */
 
   /* Persistent mobile header height (utility strip + main bar + borders) */
   --header-offset: 106px;
@@ -23,12 +24,12 @@
 
 @theme inline {
   --color-ink: var(--ink);
-  --color-forest: var(--forest);
-  --color-sage: var(--sage);
+  --color-primary: var(--primary);
+  --color-lavender: var(--lavender);
   --color-mist: var(--mist);
   --color-ivory: var(--ivory);
   --color-paper: var(--paper);
-  --color-clay: var(--clay);
+  --color-mauve: var(--mauve);
   --color-muted: var(--muted);
   --color-muted-ink: var(--muted-ink);
   --color-line: var(--line);
@@ -70,7 +71,7 @@
 
   /* Clear, accessible keyboard focus indicator (WCAG 2.2 AA) */
   :focus-visible {
-    outline: 2px solid var(--forest);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 }

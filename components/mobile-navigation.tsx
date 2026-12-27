@@ -52,8 +52,8 @@ export function MobileNavigation() {
   function linkClasses(active: boolean) {
     return cn(
       "flex min-h-11 items-center rounded-[12px] px-3 py-2.5 text-base font-medium transition-colors",
-      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
-      active ? "bg-mist text-forest" : "text-ink hover:bg-mist/60",
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+      active ? "bg-mist text-primary" : "text-ink hover:bg-mist/60",
     );
   }
 
@@ -69,7 +69,7 @@ export function MobileNavigation() {
         className={cn(
           "inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-line bg-paper text-ink",
           "transition-colors hover:bg-mist",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         )}
       >
         {open ? (
@@ -95,7 +95,7 @@ export function MobileNavigation() {
             aria-label="Mobile navigation"
             className={cn(
               "fixed inset-x-0 top-[var(--header-offset,104px)] z-50 max-h-[calc(100dvh-var(--header-offset,104px))] overflow-y-auto",
-              "border-b border-line bg-ivory px-5 pb-7 pt-4 shadow-[0_20px_50px_-24px_rgba(37,54,51,0.3)]",
+              "border-b border-line bg-ivory px-5 pb-7 pt-4 shadow-[0_20px_50px_-24px_rgba(46,38,61,0.3)]",
               "mobile-drawer",
             )}
           >
@@ -125,14 +125,14 @@ export function MobileNavigation() {
                   aria-expanded={supportExpanded}
                   aria-controls={supportListId}
                   onClick={() => setSupportExpanded((prev) => !prev)}
-                  className="flex min-h-11 w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-base font-medium text-ink transition-colors hover:bg-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  className="flex min-h-11 w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-base font-medium text-ink transition-colors hover:bg-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>{primaryNavigation.supportDropdown.label}</span>
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(
-                      "h-4 w-4 text-sage transition-transform duration-200",
-                      supportExpanded && "rotate-180 text-forest",
+                      "h-4 w-4 text-lavender transition-transform duration-200",
+                      supportExpanded && "rotate-180 text-primary",
                     )}
                     strokeWidth={1.85}
                   />
@@ -149,7 +149,7 @@ export function MobileNavigation() {
                             : undefined
                         }
                         onClick={() => setOpen(false)}
-                        className="flex min-h-10 items-center rounded-[10px] px-3 py-2 text-sm font-semibold text-forest hover:bg-mist/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                        className="flex min-h-10 items-center rounded-[10px] px-3 py-2 text-sm font-semibold text-primary hover:bg-mist/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         {primaryNavigation.supportDropdown.overviewLabel}
                       </Link>
@@ -165,9 +165,9 @@ export function MobileNavigation() {
                             onClick={() => setOpen(false)}
                             className={cn(
                               "flex min-h-10 items-center rounded-[10px] px-3 py-2 text-sm transition-colors",
-                              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+                              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                               active
-                                ? "bg-mist font-medium text-forest"
+                                ? "bg-mist font-medium text-primary"
                                 : "text-muted-ink hover:bg-mist/60 hover:text-ink",
                             )}
                           >
