@@ -2,8 +2,14 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "outline-light" | "ghost" | "text";
-export type ButtonSize = "md" | "lg";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "solid-light"
+  | "outline-light"
+  | "ghost"
+  | "text";
+export type ButtonSize = "sm" | "md" | "lg";
 
 interface SharedButtonProps {
   variant?: ButtonVariant;
@@ -30,6 +36,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-primary text-paper border border-primary shadow-xs hover:bg-ink hover:border-ink active:translate-y-px",
   secondary:
     "bg-paper/85 text-ink border border-line hover:bg-mist hover:border-lavender/70 active:translate-y-px",
+  "solid-light":
+    "bg-paper text-ink border border-paper shadow-xs hover:bg-ivory hover:border-ivory active:translate-y-px",
   "outline-light":
     "bg-transparent text-paper border border-paper/45 hover:bg-paper/12 hover:border-paper/80 active:translate-y-px",
   ghost:
@@ -39,6 +47,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
+  sm: "min-h-11 px-5 py-2 text-[0.9rem] whitespace-nowrap",
   md: "min-h-12 px-5 py-2.5 text-[0.95rem]",
   lg: "min-h-[52px] px-7 py-3 text-base",
 };

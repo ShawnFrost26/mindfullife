@@ -14,7 +14,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${siteConfig.fullName} — Home`}
-          className="group flex shrink-0 flex-col rounded-sm leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="group flex min-w-0 shrink flex-col rounded-sm leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <span className="font-display text-[1.45rem] tracking-[-0.02em] text-ink transition-colors group-hover:text-primary sm:text-[1.6rem]">
             {siteConfig.brandName}
@@ -26,14 +26,17 @@ export function SiteHeader() {
 
         <DesktopNavigation />
 
-        <div className="flex items-center gap-3">
-          <Button
-            href={primaryNavigation.primaryCta.href}
-            variant="primary"
-            className="hidden min-h-11 px-5 py-2 text-[0.9rem] lg:inline-flex"
-          >
-            {primaryNavigation.primaryCta.label}
-          </Button>
+        <div className="flex shrink-0 items-center gap-3">
+          {/* Wrapper controls responsive visibility so Button's base inline-flex never overrides hidden */}
+          <div className="hidden lg:block">
+            <Button
+              href={primaryNavigation.primaryCta.href}
+              variant="primary"
+              size="sm"
+            >
+              {primaryNavigation.primaryCta.label}
+            </Button>
+          </div>
 
           <MobileNavigation />
         </div>

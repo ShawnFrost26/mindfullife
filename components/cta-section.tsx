@@ -86,9 +86,8 @@ export function CTASection({
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
               <Button
                 href={primaryAction.href}
-                variant={isDark ? "secondary" : "primary"}
+                variant={isDark ? "solid-light" : "primary"}
                 size="lg"
-                className={isDark ? "bg-paper text-ink border-paper hover:bg-ivory" : undefined}
               >
                 {primaryAction.label}
               </Button>
